@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universities | NextStep University Guide</title>
+  <meta name="description" content="Search and filter 14 public and private universities in Kosovo.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="page-shell">
+    <div class="app-layout">
+
+      <!-- ===== Sidebar with the main navigation (same on every page) ===== -->
+      <header class="sidebar">
+        <div class="sidebar-header">
+          <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">🌱</span><span class="brand-word">next<span>step</span></span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><span aria-hidden="true">☰</span> Menu</button>
+        </div>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <p class="nav-label">University guide</p>
+          <ul class="nav-list">
+            <li><a href="index.html"><span class="emoji" aria-hidden="true">🏡</span>Guide home</a></li>
+            <li><a href="universities.html" aria-current="page"><span class="emoji" aria-hidden="true">🎓</span>Universities</a></li>
+            <li><a href="about.html"><span class="emoji" aria-hidden="true">🌷</span>About us</a></li>
+            <li><a href="contact.html"><span class="emoji" aria-hidden="true">✉️</span>Contact</a></li>
+          </ul>
+          <p class="nav-label">NextStep</p>
+          <ul class="nav-list">
+            <li><a href="../index.html"><span class="emoji" aria-hidden="true">🧭</span>My dashboard</a></li>
+            <li><a href="../quiz.html"><span class="emoji" aria-hidden="true">🧠</span>Personalized quiz</a></li>
+          </ul>
+        </nav>
+        <div class="side-bottom">
+          <p class="mini-title">14 universities, 7 cities 🌿</p>
+          <p>Every university links to its official website. Check fees and deadlines there.</p>
+        </div>
+      </header>
+
+      <div class="main-panel">
+        <main id="main" class="page-intro">
+          <h1>Universities in Kosovo</h1>
+          <p class="lead">14 universities and colleges, 7 public and 7 private. Search by name, or filter by type, city and what you want to study.</p>
+
+          <!-- ===== Search and filters (js/universities.js) ===== -->
+          <form class="toolbar" role="search" aria-label="Filter universities">
+            <div class="form-field">
+              <label for="search">Search</label>
+              <input id="search" type="search" placeholder="Name or city, e.g. Prizren" autocomplete="off">
+            </div>
+            <div class="form-field">
+              <label for="type-filter">Type</label>
+              <select id="type-filter">
+                <option value="all">All types</option>
+                <option value="public">Public only</option>
+                <option value="private">Private only</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="city-filter">City</label>
+              <select id="city-filter">
+                <option value="all">All cities</option>
+                <option value="Prishtina">Prishtina</option><option value="Prizren">Prizren</option><option value="Peja">Peja</option><option value="Mitrovica">Mitrovica</option><option value="Gjakova">Gjakova</option><option value="Gjilan">Gjilan</option><option value="Ferizaj">Ferizaj</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="field-filter">Field of study</label>
+              <select id="field-filter">
+                <option value="all">All fields</option>
+                <option value="business">Business & economics</option><option value="technology">Computing & IT</option><option value="engineering">Engineering & architecture</option><option value="law">Law</option><option value="health">Health & medicine</option><option value="education">Education</option><option value="humanities">Social sciences & languages</option><option value="arts">Arts & design</option><option value="agriculture">Agriculture & food</option>
+              </select>
+            </div>
+          </form>
+
+          <div class="result-bar">
+            <p id="result-count" class="result-count" role="status">Showing 14 of 14 universities</p>
+          </div>
+
+          <!-- ===== University cards ===== -->
+          <ul class="uni-grid">
+            <li class="uni-item" data-name="University of Prishtina &quot;Hasan Prishtina&quot; Universiteti i Prishtinës &quot;Hasan Prishtina&quot;" data-type="public" data-city="Prishtina" data-fields="technology engineering health law humanities arts agriculture business">
+              <article class="uni-card">
+                <div class="uni-photo">
+                  <img src="images/universities/prishtina.jpg" alt="Entrance of the Faculty of Philology building at the University of Prishtina" width="1280" height="960">
+                  <span class="tag tag-public">Public</span>
+                </div>
+                <div class="uni-body">
+                  <h2><a class="card-link" href="university-prishtina.html">University of Prishtina &quot;Hasan Prishtina&quot;</a></h2>
+                  <p class="uni-city">Prishtina</p>
+                  <p>Kosovo&#x27;s largest and oldest active university. It has 17 faculties: 14 academic faculties and 3 for applied sciences.</p>
+                  <ul class="tag-row" aria-label="Fields of study"><li class="tag">Computing & IT</li><li class="tag">Engineering & architecture</li><li class="tag">Health & medicine</li><li class="tag">+5 more</li></ul>
+                  <span class="text-link" aria-hidden="true">View details &rarr;</span>
+                </div>
+              </article>
+            </li>
+            <li class="uni-item" data-name="University of Prizren &quot;Ukshin Hoti&quot; Universiteti i Prizrenit &quot;Ukshin Hoti&quot;" data-type="public" data-city="Prizren" data-fields="technology education law business">
+              <article class="uni-card">
+                <div class="uni-photo">
+                  <img src="images/universities/prizren.jpg" alt="Education building on the University of Prizren campus, with trees in front" width="793" height="558">
+                  <span class="tag tag-public">Public</span>
+                </div>
+                <div class="uni-body">
+                  <h2><a class="card-link" href="university-prizren.html">University of Prizren &quot;Ukshin Hoti&quot;</a></h2>
+                  <p class="uni-city">Prizren</p>
+                  <p>The second public university in Kosovo. It started in 1962 as the Higher Pedagogical Institute and was re-established under its current name in 2010.</p>
+                  <ul class="tag-row" aria-label="Fields of study"><li class="tag">Computing & IT</li><li class="tag">Education</li><li class="tag">Law</li><li class="tag">+1 more</li></ul>
+                  <span class="text-link" aria-hidden="true">View details &rarr;</span>
+                </div>
+              </article>
+            </li>
+            <li class="uni-item" data-name="Haxhi Zeka University Universiteti &quot;Haxhi Zeka&quot; në Pejë" data-type="public" data-city="Peja" data-fields="business agriculture arts technology">
+              <article class="uni-card">
+                <div class="uni-photo">
+                  <img src="images/universities/peja.webp" alt="White rectorate building of Haxhi Zeka University in Peja, with columns at the entrance" width="1920" height="1280">
+                  <span class="tag tag-public">Public</span>
+                </div>
+                <div class="uni-body">
+                  <h2><a class="card-link" href="university-peja.html">Haxhi Zeka University</a></h2>
+                  <p class="uni-city">Peja</p>
+                  <p>A public university in Peja, established in 2012. In 2024 its board approved a new Faculty of Sciences and Modern Technologies.</p>
+                  <ul class="tag-row" aria-label="Fields of study"><li class="tag">Business & economics</li><li class="tag">Agriculture & food</li><li class="tag">Arts & design</li><li class="tag">+1 more</li></ul>
+                  <span class="text-link" aria-hidden="true">View details &rarr;</span>
+                </div>
+              </article>
+            </li>
+            <li class="uni-item" data-name="University of Mitrovica &quot;Isa Boletini&quot; Universiteti i Mitrovicës &quot;Isa Boletini&quot;" data-type="public" data-city="Mitrovica" data-fields="engineering technology agriculture law business education">
+              <article class="uni-card">
+                <div class="uni-photo">
+                  <img src="images/universities/mitrovica.jpg" alt="University building in Mitrovica with the Isa Boletini university emblem on the wall" width="2560" height="1707" loading="lazy">
+                  <span class="tag tag-public">Public</span>
+                </div>
+                <div class="uni-body">
+                  <h2><a class="card-link" href="university-mitrovica.html">University of Mitrovica &quot;Isa Boletini&quot;</a></h2>
+                  <p class="uni-city">Mitrovica</p>
+                  <p>A public university in Mitrovica with faculties for geosciences, food technology, engineering, law, economics and education.</p>
+                  <ul class="tag-row" aria-label="Fields of study"><li class="tag">Engineering & architecture</li><li class="tag">Computing & IT</li><li class="tag">Agriculture & food</li><li class="tag">+3 more</li></ul>
+                  <span class="text-link" aria-hidden="true">View details &rarr;</span>
+                </div>
+              </article>
+            </li>
+            <li class="uni-item" data-name="University of Gjakova &quot;Fehmi Agani&quot; Universiteti i Gjakovës &quot;Fehmi Agani&quot;" data-type="public" data-city="Gjakova" data-fields="education humanities health">
+              <article class="uni-card">
+                <div class="uni-photo">
+                  <img src="images/universities/gjakova.jpg" alt="Front of the University of Gjakova rectorate, a two-storey building behind trees and a fence" width="1280" height="960" loading="lazy">
+                  <span class="tag tag-public">Public</span>
+                </div>
+                <div class="uni-body">
+                  <h2><a class="card-link" href="university-gjakova.html">University of Gjakova &quot;Fehmi Agani&quot;</a></h2>
+                  <p class="uni-city">Gjakova</p>
+                  <p>A public university that began in 1967 as the Higher Pedagogical School and has since grown into a full university.</p>
+                  <ul class="tag-row" aria-label="Fields of study"><li class="tag">Education</li><li class="tag">Social sciences & languages</li><li class="tag">Health & medicine</li></ul>
+                  <span class="text-link" aria-hidden="true">View details &rarr;</span>
+                </div>
+              </article>
+            </li>
+            <li class="uni-item" data-name="University of Gjilan &quot;Kadri Zeka&quot; Universiteti i Gjilanit &quot;Kadri Zeka&quot;" data-type="public" data-city="Gjilan" data-fields="business law education humanities">
+              <article class="uni-card">
+                <div class="uni-photo">
+                  <img src="images/universities/gjilan.webp" alt="Main building of the University of Gjilan seen from above, surrounded by green trees" width="1200" height="720" loading="lazy">
+                  <span class="tag tag-public">Public</span>
+                </div>
+                <div class="uni-body">
+                  <h2><a class="card-link" href="university-gjilan.html">University of Gjilan &quot;Kadri Zeka&quot;</a></h2>
+                  <p class="uni-city">Gjilan</p>
+                  <p>Started in 1973 as a Pedagogical Academy and became a university by a decision of the Government of Kosovo on 6 March 2013.</p>
+                  <ul class="tag-row" aria-label="Fields of study"><li class="tag">Business & economics</li><li class="tag">Law</li><li class="tag">Education</li><li class="tag">+1 more</li></ul>
+                  <span class="text-link" aria-hidden="true">View details &rarr;</span>
+                </div>
+              </article>
+            </li>
+            <li class="uni-item" data-name="University of Applied Sciences in Ferizaj Universiteti i Shkencave të Aplikuara në Ferizaj" data-type="public" data-city="Ferizaj" data-fields="business engineering technology arts">
+              <article class="uni-card">
+                <div class="uni-photo">
+                  <img src="images/universities/ferizaj.jpg" alt="Student in a white coat working with equipment in a university laboratory in Ferizaj" width="1200" height="800" loading="lazy">
+                  <span class="tag tag-public">Public</span>
+                </div>
+                <div class="uni-body">
+                  <h2><a class="card-link" href="university-ferizaj.html">University of Applied Sciences in Ferizaj</a></h2>
+                  <p class="uni-city">Ferizaj</p>
+                  <p>A public university focused on applied sciences. It was formerly the Faculty of Applied Sciences in Ferizaj.</p>
+                  <ul class="tag-row" aria-label="Fields of study"><li class="tag">Business & economics</li><li class="tag">Engineering & architecture</li><li class="tag">Computing & IT</li><li class="tag">+1 more</li></ul>
+                  <span class="text-link" aria-hidden="true">View details &rarr;</span>
+                </div>
+              </article>
+            </li>
+            <li class="uni-item" data-name="AAB College Kolegji AAB" data-type="private" data-city="Prishtina" data-fields="law business humanities technology engineering health">
+              <article class="uni-card">
+                <div class="uni-photo">
+                  <img src="images/universities/aab.jpg" alt="Tall grey AAB College building with the red AAB logo on the wall" width="1280" height="2276" loading="lazy">
+                  <span class="tag tag-private">Private</span>
+                </div>
+                <div class="uni-body">
+                  <h2><a class="card-link" href="university-aab.html">AAB College</a></h2>
+                  <p class="uni-city">Prishtina</p>
+                  <p>Founded in 2000 as the first non-public higher education institution in Kosovo, starting with one programme in mass communication. It now offers accredited bachelor&#x27;s and master&#x27;s programmes in many fields.</p>
+                  <ul class="tag-row" aria-label="Fields of study"><li class="tag">Law</li><li class="tag">Business & economics</li><li class="tag">Social sciences & languages</li><li class="tag">+3 more</li></ul>
+                  <span class="text-link" aria-hidden="true">View details &rarr;</span>
+                </div>
+              </article>
+            </li>
+            <li class="uni-item" data-name="UBT, University for Business and Technology Kolegji UBT" data-type="private" data-city="Prishtina" data-fields="business technology engineering agriculture">
+              <article class="uni-card">
+                <div class="uni-photo">
+                  <img src="images/universities/ubt.jpg" alt="UBT campus building with a blue glass front and colourful panels" width="1280" height="960" loading="lazy">
+                  <span class="tag tag-private">Private</span>
+                </div>
+                <div class="uni-body">
+                  <h2><a class="card-link" href="university-ubt.html">UBT, University for Business and Technology</a></h2>
+                  <p class="uni-city">Prishtina</p>
+                  <p>A private institution focused on business, technology and engineering, with faculties from computer science to architecture and food science.</p>
+                  <ul class="tag-row" aria-label="Fields of study"><li class="tag">Business & economics</li><li class="tag">Computing & IT</li><li class="tag">Engineering & architecture</li><li class="tag">+1 more</li></ul>
+                  <span class="text-link" aria-hidden="true">View details &rarr;</span>
+                </div>
+              </article>
+            </li>
+            <li class="uni-item" data-name="RIT Kosovo (A.U.K) RIT Kosovo (A.U.K)" data-type="private" data-city="Prishtina" data-fields="technology">
+              <article class="uni-card">
+                <div class="uni-photo">
+                  <img src="images/universities/rit.jpg" alt="Two RIT Kosovo students smiling while working with a 3D printer" width="800" height="533" loading="lazy">
+                  <span class="tag tag-private">Private</span>
+                </div>
+                <div class="uni-body">
+                  <h2><a class="card-link" href="university-rit.html">RIT Kosovo (A.U.K)</a></h2>
+                  <p class="uni-city">Prishtina</p>
+                  <p>Founded in 2002 as the American University in Kosovo. It is part of the Rochester Institute of Technology (RIT) in New York, United States.</p>
+                  <ul class="tag-row" aria-label="Fields of study"><li class="tag">Computing & IT</li></ul>
+                  <span class="text-link" aria-hidden="true">View details &rarr;</span>
+                </div>
+              </article>
+            </li>
+            <li class="uni-item" data-name="Riinvest College Kolegji Riinvest" data-type="private" data-city="Prishtina" data-fields="business technology arts">
+              <article class="uni-card">
+                <div class="uni-photo">
+                  <img src="images/universities/riinvest.jpg" alt="Smiling student sitting at a laptop, from the Riinvest College website" width="806" height="927" loading="lazy">
+                  <span class="tag tag-private">Private</span>
+                </div>
+                <div class="uni-body">
+                  <h2><a class="card-link" href="university-riinvest.html">Riinvest College</a></h2>
+                  <p class="uni-city">Prishtina</p>
+                  <p>A private college in Prishtina with faculties of economics, computer sciences and arts.</p>
+                  <ul class="tag-row" aria-label="Fields of study"><li class="tag">Business & economics</li><li class="tag">Computing & IT</li><li class="tag">Arts & design</li></ul>
+                  <span class="text-link" aria-hidden="true">View details &rarr;</span>
+                </div>
+              </article>
+            </li>
+            <li class="uni-item" data-name="Universum International College Kolegji Universum" data-type="private" data-city="Prishtina" data-fields="business humanities technology law health arts">
+              <article class="uni-card">
+                <div class="uni-photo">
+                  <img src="images/universities/universum.jpg" alt="Modern dark Universum College building with trees and benches in front" width="1280" height="1524" loading="lazy">
+                  <span class="tag tag-private">Private</span>
+                </div>
+                <div class="uni-body">
+                  <h2><a class="card-link" href="university-universum.html">Universum International College</a></h2>
+                  <p class="uni-city">Prishtina</p>
+                  <p>Founded in 2005 as Universum College. It has campuses in Prishtina, Ferizaj and Gjakova and a partnership with Arizona State University.</p>
+                  <ul class="tag-row" aria-label="Fields of study"><li class="tag">Business & economics</li><li class="tag">Social sciences & languages</li><li class="tag">Computing & IT</li><li class="tag">+3 more</li></ul>
+                  <span class="text-link" aria-hidden="true">View details &rarr;</span>
+                </div>
+              </article>
+            </li>
+            <li class="uni-item" data-name="Iliria College Kolegji Iliria" data-type="private" data-city="Prishtina" data-fields="business technology law">
+              <article class="uni-card">
+                <div class="uni-photo">
+                  <img src="images/universities/iliria.jpg" alt="Yellow multi-storey Iliria College building under a blue sky" width="640" height="477" loading="lazy">
+                  <span class="tag tag-private">Private</span>
+                </div>
+                <div class="uni-body">
+                  <h2><a class="card-link" href="university-iliria.html">Iliria College</a></h2>
+                  <p class="uni-city">Prishtina</p>
+                  <p>One of the first private colleges in Kosovo, active since 2001, with bachelor and master studies in business, computing and law.</p>
+                  <ul class="tag-row" aria-label="Fields of study"><li class="tag">Business & economics</li><li class="tag">Computing & IT</li><li class="tag">Law</li></ul>
+                  <span class="text-link" aria-hidden="true">View details &rarr;</span>
+                </div>
+              </article>
+            </li>
+            <li class="uni-item" data-name="Heimerer College Kolegji Heimerer" data-type="private" data-city="Prishtina" data-fields="health">
+              <article class="uni-card">
+                <div class="uni-photo">
+                  <img src="images/universities/heimerer.jpg" alt="Group of Heimerer College students in medical uniforms posing together" width="2560" height="1648" loading="lazy">
+                  <span class="tag tag-private">Private</span>
+                </div>
+                <div class="uni-body">
+                  <h2><a class="card-link" href="university-heimerer.html">Heimerer College</a></h2>
+                  <p class="uni-city">Prishtina</p>
+                  <p>A college for health studies, founded and first accredited in 2010. It was built with the German education provider Heimerer GmbH.</p>
+                  <ul class="tag-row" aria-label="Fields of study"><li class="tag">Health & medicine</li></ul>
+                  <span class="text-link" aria-hidden="true">View details &rarr;</span>
+                </div>
+              </article>
+            </li>
+          </ul>
+
+          <!-- Shown by JavaScript when nothing matches -->
+          <div id="empty-state" class="empty-state" hidden>
+            <h2>No universities match</h2>
+            <p>Try another word, or clear the filters to see all 14 again.</p>
+            <button id="reset-filters" class="btn btn-secondary" type="button">Clear filters</button>
+          </div>
+        </main>
+
+        <!-- ===== Footer (same on every page) ===== -->
+        <footer class="footer">
+          <ul class="footer-links">
+            <li><a href="index.html">Guide home</a></li>
+            <li><a href="universities.html">Universities</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="../index.html">NextStep dashboard</a></li>
+          </ul>
+          <p>NextStep University Guide, a student web development project. Facts come from official websites and Wikipedia; always confirm fees and deadlines with the university.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" type="button" hidden>&uarr; Back to top</button>
+
+  <!-- Scroll guide: the diamond follows your scroll (desktop only, animated in js/animations.js) -->
+  <svg class="scroll-guide" viewBox="0 0 44 560" preserveAspectRatio="none" aria-hidden="true">
+    <path id="scrollGuidePath" class="scroll-guide-path" d="M22 36 C39 82, 5 118, 22 162 S39 244, 22 280 S5 364, 22 402 S39 474, 22 524" />
+    <path class="scroll-guide-home" d="M10 17 22 7 34 17 31.5 20 29 18v12H15V18l-2.5 2z M20 30v-7h4v7z" />
+    <path class="scroll-guide-college" d="m6 542 16-9 16 9-16 9z M13 546v8c5 4 13 4 18 0v-8l-9 5z M37 543v10h2v-11z" />
+    <g id="scrollGuideDiamond">
+      <path class="scroll-guide-diamond" d="M0 -10 L10 0 L0 10 L-10 0 Z" />
+    </g>
+  </svg>
+
+  <script src="../gsap-public/minified/gsap.min.js"></script>
+  <script src="../gsap-public/minified/ScrollTrigger.min.js"></script>
+  <script src="../gsap-public/minified/MotionPathPlugin.min.js"></script>
+  <script src="../gsap-public/minified/Flip.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/universities.js"></script>
+</body>
+</html>

@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextStep | Personalized Quiz</title>
+  <link rel="icon" href="university-guide/images/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --main: #90CAF9;
+      --primary: #234C63;
+      --green: #379956;
+      --yellow: #FFC85B;
+      --white: #ffffff;
+      --ink: #1F2A37;
+      --muted: #4F6172;
+      --line: #dfeaf3;
+      --shadow: 0 18px 40px rgba(35, 76, 99, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, var(--main) 0%, #cfe8ff 25%, #edf8ff 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3, p { margin: 0; }
+    :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+    h1:focus, h2:focus { outline: none; }
+
+    .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .sky i { position: absolute; display: block; border-radius: 50%; opacity: 0.5; }
+    .sky i:nth-child(1) { width: 420px; height: 420px; left: -120px; top: 18%; background: rgba(255, 255, 255, 0.55); }
+    .sky i:nth-child(2) { width: 300px; height: 300px; right: -80px; top: 6%; background: rgba(255, 200, 91, 0.3); }
+    .sky i:nth-child(3) { width: 360px; height: 360px; right: 12%; bottom: -160px; background: rgba(55, 153, 86, 0.14); }
+
+    .page-shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      font-size: 1.6rem;
+      color: var(--primary);
+      text-transform: lowercase;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--yellow), #ffe29a);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      box-shadow: 0 12px 18px rgba(255, 200, 91, 0.35);
+    }
+
+    .brand span span { color: var(--green); }
+
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav a {
+      background: rgba(35, 76, 99, 0.05);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* progress */
+    .progress { margin-bottom: 16px; display: none; }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .phases { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .phase small {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      opacity: 0.55;
+    }
+    .phase.on small { opacity: 1; }
+    .phase-track { height: 6px; border-radius: 99px; background: rgba(35, 76, 99, 0.12); overflow: hidden; }
+    .phase-fill { display: block; height: 100%; border-radius: 99px; background: var(--green); transform: scaleX(0); transform-origin: left; }
+
+    /* layout */
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+    .layout.with-side { grid-template-columns: minmax(0, 1fr) 290px; }
+    .card {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+    #stage { position: relative; }
+    #stage.bare { background: transparent; border: none; box-shadow: none; }
+    .screen { padding: 30px; }
+    .layout:not(.with-side) #side { display: none; }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(35, 76, 99, 0.08);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    h1 {
+      color: var(--primary);
+      letter-spacing: -0.04em;
+      font-size: clamp(1.55rem, 3vw, 2.3rem);
+      line-height: 1.16;
+      max-width: 22em;
+    }
+    .hint { color: var(--muted); line-height: 1.55; margin-top: 10px; max-width: 42em; }
+
+    /* options */
+    .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+    .opts.one { grid-template-columns: minmax(0, 1fr); }
+    .opts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .opt {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 62px;
+      padding: 12px 40px 12px 12px;
+      text-align: left;
+      background: var(--white);
+      border: 1.5px solid rgba(35, 76, 99, 0.12);
+      border-radius: 18px;
+      color: var(--primary);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .opt:hover { border-color: var(--primary); box-shadow: 0 10px 20px rgba(35, 76, 99, 0.1); }
+    .opt .ico {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      background: rgba(144, 202, 249, 0.25);
+    }
+    .opt b { display: block; font-size: 0.95rem; line-height: 1.3; }
+    .opt small { display: block; margin-top: 3px; font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
+    .opt .tick {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      margin-top: -11px;
+      fill: none;
+      stroke: var(--white);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      visibility: hidden;
+    }
+    .opt.sel { background: var(--primary); border-color: var(--primary); color: var(--white); }
+    .opt.sel small { color: rgba(255,255,255,0.8); }
+    .opt.sel .ico { background: rgba(255,255,255,0.16); }
+    .opt.sel .tick { visibility: visible; }
+    .opts.dim .opt:not(.sel) { opacity: 0.45; }
+
+    /* subject chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .chip-opt {
+      padding: 11px 15px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1.5px solid rgba(35, 76, 99, 0.14);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .chip-opt:hover { border-color: var(--primary); }
+    .chip-opt.sel { background: var(--primary); border-color: var(--primary); color: var(--white); }
+    .chip-opt[disabled] { opacity: 0.4; cursor: not-allowed; }
+
+    /* this or that */
+    .versus { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 24px; }
+    .versus .opt { flex-direction: column; align-items: flex-start; min-height: 170px; padding: 20px; justify-content: flex-start; }
+    .versus .opt b { font-size: 1.08rem; }
+    .versus .ico { width: 48px; height: 48px; font-size: 1.5rem; }
+    .versus .tick { top: 26px; margin-top: 0; right: 18px; }
+    .or {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    /* deck */
+    .deck-wrap { margin-top: 22px; }
+    .deck { position: relative; height: 210px; max-width: 520px; margin: 0 auto; }
+    .deck-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px 28px;
+      background: var(--white);
+      border: 1.5px solid rgba(35, 76, 99, 0.12);
+      border-radius: 24px;
+      box-shadow: 0 16px 30px rgba(35, 76, 99, 0.12);
+      color: var(--primary);
+      font-size: 1.14rem;
+      font-weight: 700;
+      line-height: 1.38;
+      user-select: none;
+    }
+    .deck-card.top { cursor: grab; }
+    .deck-card .num { font-size: 0.74rem; color: var(--muted); letter-spacing: 0.06em; font-weight: 700; }
+    .stamp {
+      position: absolute;
+      top: 14px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0;
+      color: var(--white);
+    }
+    .stamp.yes { right: 16px; background: var(--green); }
+    .stamp.no { left: 16px; background: var(--primary); }
+    .deck-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 520px; margin: 16px auto 0; }
+    .deck-actions .btn { padding: 13px 8px; }
+
+    /* rank */
+    .rank { display: grid; gap: 8px; margin-top: 22px; max-width: 560px; }
+    .rank-item .ico { font-weight: 900; font-size: 1rem; }
+    .rank-item.ranked { background: rgba(55, 153, 86, 0.09); border-color: rgba(55, 153, 86, 0.5); }
+    .rank-item.ranked .ico { background: var(--green); color: var(--white); }
+
+    /* buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      transition: box-shadow 0.18s ease, opacity 0.18s ease, background-color 0.18s ease;
+    }
+    .btn:hover { box-shadow: 0 12px 20px rgba(35, 76, 99, 0.16); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #2f6d8d); color: var(--white); }
+    .btn-soft { background: rgba(35, 76, 99, 0.07); color: var(--primary); }
+    .btn-green { background: var(--green); color: var(--white); }
+    .btn[disabled] { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+    .step-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; min-height: 48px; }
+    .keys { font-size: 0.74rem; color: var(--muted); }
+    kbd { font: inherit; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: rgba(35, 76, 99, 0.08); }
+
+    /* side panel */
+    #side { position: sticky; top: 16px; padding: 18px; }
+    .side-title { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; color: var(--primary); opacity: 0.75; }
+    .radar { display: block; width: 100%; max-width: 250px; margin: 6px auto; overflow: visible; }
+    .radar .grid { fill: none; stroke: rgba(35, 76, 99, 0.14); }
+    .radar .shape { fill: rgba(55, 153, 86, 0.22); stroke: var(--green); stroke-width: 2; stroke-linejoin: round; }
+    .radar .dot { fill: var(--green); stroke: var(--white); stroke-width: 2; }
+    .radar text { font-size: 17px; text-anchor: middle; dominant-baseline: central; }
+    .learned { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; min-height: 30px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(35, 76, 99, 0.06);
+      color: var(--primary);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .empty-note { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .fly {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 20;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(55, 153, 86, 0.22);
+      pointer-events: none;
+    }
+
+    /* intro */
+    .intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 20px; align-items: center; }
+    .intro h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.05; }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+    .start-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input[type="text"] {
+      flex: 1 1 200px;
+      max-width: 280px;
+      border: 1.5px solid rgba(35, 76, 99, 0.16);
+      background: var(--white);
+      border-radius: 14px;
+      padding: 13px 14px;
+      color: var(--ink);
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(35, 76, 99, 0.08); }
+    .field-label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    .stagey { position: relative; min-height: 320px; display: grid; place-items: center; }
+    .mascot { display: block; width: min(100%, 300px); height: auto; }
+    .orbit-tag {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      display: inline-flex;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--white);
+      box-shadow: 0 10px 20px rgba(35, 76, 99, 0.14);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .returning {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 200, 91, 0.18), rgba(144,202,249,0.2));
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      color: var(--primary);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .returning .btn { padding: 10px 14px; }
+
+    /* insight + analysing */
+    .moment { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; align-items: center; }
+    .moment .mascot { width: 170px; }
+    .moment p.say { font-size: 1.08rem; line-height: 1.6; color: var(--muted); margin-top: 12px; }
+    .moment p.say b { color: var(--primary); }
+    .analysing { text-align: center; padding: 42px 30px; }
+    .analysing .mascot { width: 190px; margin: 0 auto 12px; }
+    .analysing ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; color: var(--muted); font-weight: 700; font-size: 0.95rem; }
+
+    /* results */
+    .results { display: grid; gap: 16px; }
+    .res-hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      gap: 20px;
+      align-items: center;
+      padding: 34px;
+      border-radius: 30px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--primary), #2f6d8d);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .res-hero .eyebrow { background: rgba(255,255,255,0.14); color: var(--white); }
+    .res-hero h1 { color: var(--white); font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.05; }
+    .res-hero .for { font-weight: 700; margin-bottom: 8px; color: rgba(255,255,255,0.86); }
+    .res-hero .blurb { margin-top: 14px; line-height: 1.6; color: rgba(255,255,255,0.9); max-width: 40em; }
+    .sub-pill {
+      display: inline-flex;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .gauge { text-align: center; }
+    .gauge .mascot { width: 150px; margin: 0 auto; background: rgba(255,255,255,0.92); border-radius: 50%; padding: 12px; }
+    .gauge strong { display: block; font-size: 3rem; letter-spacing: -0.04em; margin-top: 8px; line-height: 1; }
+    .gauge span { display: block; margin-top: 6px; font-size: 0.82rem; font-weight: 700; color: rgba(255,255,255,0.86); }
+    .res-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .res-card { padding: 24px; }
+    .res-card.wide { grid-column: 1 / -1; }
+    .res-card h2 { color: var(--primary); font-size: 1.22rem; letter-spacing: -0.02em; }
+    .res-card > p { color: var(--muted); line-height: 1.55; margin-top: 8px; font-size: 0.93rem; }
+    .map { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 22px; align-items: center; margin-top: 12px; }
+    .bar-row { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 44px; gap: 10px; align-items: center; padding: 6px 0; font-size: 0.86rem; font-weight: 700; color: var(--primary); }
+    .bar-row.win { font-weight: 900; }
+    .bar-track { display: block; height: 10px; border-radius: 4px; background: rgba(35, 76, 99, 0.08); overflow: hidden; }
+    .bar-fill { display: block; height: 100%; border-radius: 4px; background: rgba(35, 76, 99, 0.42); transform-origin: left; }
+    .bar-row.win .bar-fill { background: var(--green); }
+    .bar-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+    .list li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; line-height: 1.5; font-size: 0.93rem; color: var(--ink); }
+    .sub-head { margin-top: 16px; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 800; color: var(--primary); opacity: 0.75; }
+    .tag-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+    .plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .plan-step { padding: 16px; border-radius: 18px; background: rgba(144, 202, 249, 0.16); border: 1px solid rgba(35, 76, 99, 0.07); }
+    .plan-step small { display: block; font-weight: 800; color: var(--green); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .plan-step b { display: block; margin-top: 6px; color: var(--primary); line-height: 1.35; }
+    .plan-step p { margin-top: 6px; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .fine { color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+    .confetti { position: absolute; width: 9px; height: 9px; border-radius: 2px; pointer-events: none; }
+
+    @media (max-width: 900px) {
+      .layout.with-side { grid-template-columns: minmax(0, 1fr); }
+      #side, .fly { display: none; }
+      .intro { grid-template-columns: minmax(0, 1fr); }
+      .stagey { order: -1; min-height: 0; }
+      .stagey .mascot { width: 130px; }
+      .orbit-tag { display: none; }
+      .map { grid-template-columns: minmax(0, 1fr); }
+      .map .radar { max-width: 210px; }
+      .plan { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell { padding: 12px 12px 32px; }
+      .topbar { padding: 10px 12px; margin-bottom: 14px; }
+      .brand { font-size: 1.35rem; gap: 8px; }
+      .brand-icon { width: 32px; height: 32px; border-radius: 11px; font-size: 1rem; }
+      .nav a { padding: 8px 11px; font-size: 0.74rem; }
+      .screen { padding: 20px 16px; }
+      .card { border-radius: 22px; }
+      .opts, .opts.three, .res-grid { grid-template-columns: minmax(0, 1fr); }
+      .phase small { font-size: 0.62rem; }
+      .versus { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+      .versus .opt { min-height: 0; }
+      .deck { height: 240px; }
+      .deck-card { font-size: 1.04rem; padding: 22px 20px; }
+      .deck-actions .btn { padding: 13px 4px; font-size: 0.8rem; white-space: nowrap; }
+      .keys { display: none; }
+      .moment { grid-template-columns: minmax(0, 1fr); }
+      .moment .mascot { width: 130px; }
+      .res-hero { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
+      .res-card { padding: 20px 16px; }
+      .bar-row { grid-template-columns: minmax(0, 118px) minmax(0, 1fr) 40px; font-size: 0.78rem; }
+      input[type="text"] { max-width: none; flex-basis: 100%; }
+      .start-row .btn, .actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-icon">🌱</div><span>next<span>step</span></span></div>
+      <nav class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="quiz.html" aria-current="page">Quiz</a>
+        <a href="university-guide/index.html">University Guide</a>
+      </nav>
+    </header>
+
+    <div class="progress" id="progress">
+      <div class="progress-head"><span id="progressLabel" aria-live="polite"></span><span id="progressTime"></span></div>
+      <div class="phases" id="phases"></div>
+    </div>
+
+    <div class="layout" id="layout">
+      <main class="card" id="stage"></main>
+      <aside class="card" id="side" aria-label="What the quiz has learned so far">
+        <div class="side-title">Your path map</div>
+        <svg class="radar" id="liveRadar" viewBox="0 0 260 260" aria-hidden="true"></svg>
+        <div class="side-title" style="margin-top:8px">What I've learned</div>
+        <div class="learned" id="learned"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="gsap-public/minified/gsap.min.js"></script>
+  <script src="gsap-public/minified/CustomEase.min.js"></script>
+  <script src="gsap-public/minified/SplitText.min.js"></script>
+  <script src="gsap-public/minified/Flip.min.js"></script>
+  <script src="gsap-public/minified/Draggable.min.js"></script>
+  <script src="gsap-public/minified/DrawSVGPlugin.min.js"></script>
+  <script src="gsap-public/minified/Physics2DPlugin.min.js"></script>
+  <script src="gsap-public/minified/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(CustomEase, SplitText, Flip, Draggable, DrawSVGPlugin, Physics2DPlugin, ScrollTrigger);
+    CustomEase.create('settle', 'M0,0 C0.16,0.84 0.3,1 1,1');
+    gsap.defaults({ ease: 'settle' });
+
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm) gsap.globalTimeline.timeScale(50);
+
+    /* ---------- Paths ---------- */
+
+    const facultyProfiles = {
+      tech: { name: 'Technology & Engineering', direction: 'STEM', summary: 'Best for students who enjoy coding, logic, problem solving and building things.', skills: ['Coding', 'Math', 'Research', 'Digital skills'], colleges: ['UBT', 'AAB College', 'University of Prishtina', 'RIT Kosovo'] },
+      health: { name: 'Health & Life Sciences', direction: 'Healthcare', summary: 'Great for students who love science, helping people and practical care careers.', skills: ['Biology', 'Empathy', 'Research', 'Communication'], colleges: ['University of Prishtina', 'AAB College', 'Medical academies', 'Health faculties'] },
+      business: { name: 'Business & Economics', direction: 'Business', summary: 'A fit for future leaders, strategists, marketers and entrepreneurial thinkers.', skills: ['Leadership', 'Marketing', 'Plans', 'Communication'], colleges: ['AAB College', 'UBT', 'University of Prishtina', 'Business schools'] },
+      design: { name: 'Arts, Design & Media', direction: 'Creative', summary: 'Perfect if you enjoy visual storytelling, creativity, branding and creative digital work.', skills: ['Design', 'Creativity', 'Storytelling', 'Visual thinking'], colleges: ['AAB College', 'Academy of Arts', 'Media schools', 'Creative institutes'] },
+      humanities: { name: 'Humanities & Social Sciences', direction: 'People & society', summary: 'Strong for students who care about culture, society, writing and social understanding.', skills: ['Writing', 'Research', 'Critical thinking', 'Communication'], colleges: ['University of Prishtina', 'Humanities faculties', 'Public policy schools', 'Social science programmes'] },
+      education: { name: 'Education & Teaching', direction: 'Education', summary: 'Ideal for students who enjoy guiding, mentoring and helping others learn.', skills: ['Teaching', 'Patience', 'Planning', 'Mentoring'], colleges: ['University of Prishtina', 'AAB College', 'Teacher training colleges', 'Education faculties'] }
+    };
+
+    const TRACKS = Object.keys(facultyProfiles);
+
+    const trackInfo = {
+      tech: {
+        icon: '💻',
+        theme: 'building and solving',
+        day: 'You and two teammates spend the morning chasing why a feature keeps breaking. By 4pm it works, and you ship it.',
+        hard: 'Hunting one tiny bug for an hour, then starting on the next one.',
+        hardWhy: 'Most technical work is fixing things that do not work yet, and you said that part would wear you down.',
+        subs: [
+          { id: 'software', icon: '📱', name: 'Software & apps', desc: 'Build the apps and websites people use every day.', needs: ['logic', 'curious', 'patience'], skills: ['A first programming language', 'Git', 'Finishing small projects'], tryThis: 'Build a one-page website about something you like, using a free beginner tutorial.' },
+          { id: 'data', icon: '📊', name: 'Data & AI', desc: 'Find patterns in data and teach machines to use them.', needs: ['logic', 'curious', 'write'], skills: ['Statistics', 'Python', 'Explaining findings simply'], tryThis: 'Download a free public dataset, and make one chart that answers a question you actually have.', mathHeavy: true },
+          { id: 'engineering', icon: '🤖', name: 'Engineering & robotics', desc: 'Design machines, electronics and physical systems.', needs: ['logic', 'organise', 'patience'], skills: ['Physics', 'Technical drawing', 'Prototyping'], tryThis: 'Try a free online circuit simulator and get one small circuit working.', mathHeavy: true },
+          { id: 'security', icon: '🔐', name: 'Networks & cybersecurity', desc: 'Keep systems running and protect them from attack.', needs: ['logic', 'curious', 'patience'], skills: ['How networks work', 'Linux basics', 'Careful documentation'], tryThis: 'Work through a beginner capture-the-flag challenge from a free training site.' }
+        ]
+      },
+      health: {
+        icon: '🩺',
+        theme: 'caring for people and how the body works',
+        day: 'You see several people who are worried about something real. By the end of your shift, a few of them feel better because of you.',
+        hard: 'Lots of memorising for exams, long shifts, and being around pain or blood.',
+        hardWhy: 'Long shifts and clinical settings are hard to avoid in much of this field. Non-clinical areas such as lab science or psychology could suit you better.',
+        subs: [
+          { id: 'medicine', icon: '🩻', name: 'Medicine & dentistry', desc: 'Diagnose and treat patients as a doctor or dentist.', needs: ['curious', 'patience', 'empathy'], skills: ['Biology and chemistry', 'Study stamina', 'Calm under pressure'], tryThis: 'Ask a doctor or medical student what their hardest week looks like, not their best one.', long: 'Medicine takes around six years before specialising.' },
+          { id: 'care', icon: '🤲', name: 'Nursing & physiotherapy', desc: 'Hands-on care that helps people recover.', needs: ['empathy', 'patience', 'organise'], skills: ['Anatomy', 'Patient communication', 'First aid'], tryThis: 'Take a first aid course, and ask a nurse or physio what their day really involves.' },
+          { id: 'psych', icon: '🧠', name: 'Psychology & mental health', desc: 'Understand how people think and support them through hard times.', needs: ['empathy', 'curious', 'write'], skills: ['Active listening', 'Research methods', 'Writing up findings'], tryThis: 'Try a free intro to psychology course, and notice which topics you look up afterwards.' },
+          { id: 'lifesci', icon: '🌿', name: 'Biology, pharmacy & environment', desc: 'Lab and field science on living things and the planet.', needs: ['curious', 'logic', 'patience'], skills: ['Chemistry', 'Lab method', 'Basic statistics'], tryThis: 'Run a small experiment at home for a week, and write down what you measured and found.' }
+        ]
+      },
+      business: {
+        icon: '📈',
+        theme: 'leading and making things happen',
+        day: 'You pitch a new idea in the morning, argue over the numbers at lunch, and leave with a plan your team agreed to.',
+        hard: 'Pitching to strangers and hearing no most of the time.',
+        hardWhy: 'Most business roles involve convincing people and handling rejection. Finance or operations rely on this less than sales or startups do.',
+        subs: [
+          { id: 'startup', icon: '🚀', name: 'Startups & entrepreneurship', desc: 'Start something of your own and make it work.', needs: ['persuade', 'organise', 'curious'], skills: ['Talking to customers', 'Basic budgeting', 'Selling an idea'], tryThis: 'Sell something small to five real people this month, and note what they objected to.' },
+          { id: 'marketing', icon: '📣', name: 'Marketing & sales', desc: 'Work out what people want and how to reach them.', needs: ['persuade', 'create', 'write'], skills: ['Copywriting', 'Reading analytics', 'Social media strategy'], tryThis: 'Offer to run the social media for a club or local shop for two weeks, and track what works.' },
+          { id: 'finance', icon: '💶', name: 'Finance & accounting', desc: 'Follow the money and help people make good decisions with it.', needs: ['logic', 'organise', 'patience'], skills: ['Spreadsheets', 'Financial statements', 'Accuracy'], tryThis: 'Build a spreadsheet tracking one real budget for a month, such as your own or a club’s.', mathHeavy: true },
+          { id: 'management', icon: '🧭', name: 'Management & operations', desc: 'Organise people and processes so that work gets done.', needs: ['organise', 'persuade', 'empathy'], skills: ['Project planning', 'Running meetings', 'Giving feedback'], tryThis: 'Take charge of one school event or club project from start to finish.' }
+        ]
+      },
+      design: {
+        icon: '🎨',
+        theme: 'making things that people see and feel',
+        day: 'You sketch ten bad ideas, find one good one, and spend the afternoon shaping it until it finally looks right.',
+        hard: 'People criticising your work, and redoing it five times.',
+        hardWhy: 'Creative work gets a lot of feedback and many rounds of changes, and you said that would be hard to enjoy.',
+        subs: [
+          { id: 'visual', icon: '🖌️', name: 'Graphic & UX design', desc: 'Design brands, apps and screens people enjoy using.', needs: ['create', 'empathy', 'patience'], skills: ['Figma', 'Typography', 'Building a portfolio'], tryThis: 'Redesign an app screen that annoys you, and show three people what you changed.' },
+          { id: 'media', icon: '🎬', name: 'Film, video & animation', desc: 'Tell stories through moving images.', needs: ['create', 'write', 'organise'], skills: ['Storyboarding', 'Editing software', 'Sound basics'], tryThis: 'Shoot and edit a 60-second film on your phone, and post or share it this week.' },
+          { id: 'architecture', icon: '🏛️', name: 'Architecture & spaces', desc: 'Design the buildings and rooms people live in.', needs: ['create', 'logic', 'patience'], skills: ['Drawing', '3D modelling', 'Basic physics'], tryThis: 'Measure your room, redraw it to scale, and sketch how you would change it.', long: 'Architecture usually takes five years or more to complete.' },
+          { id: 'fine', icon: '🎵', name: 'Fine & performing arts', desc: 'Painting, music, theatre: work that is entirely your own.', needs: ['create', 'patience', 'curious'], skills: ['Daily practice', 'Showing your work', 'Finding an audience'], tryThis: 'Finish one piece this week, and show it to someone whose opinion you trust.' }
+        ]
+      },
+      humanities: {
+        icon: '📚',
+        theme: 'understanding people and society',
+        day: 'You read a pile of sources, interview someone who disagrees with you, and by evening you can explain what is really going on.',
+        hard: 'Reading long texts and writing long arguments, week after week.',
+        hardWhy: 'This field is built on heavy reading and writing, and you said that would be hard to keep up.',
+        subs: [
+          { id: 'law', icon: '⚖️', name: 'Law & public policy', desc: 'Work with the rules that shape how people live.', needs: ['write', 'persuade', 'logic'], skills: ['Building an argument', 'Close reading', 'Public speaking'], tryThis: 'Join a debate club or sit in on a public court hearing, and note how each side argues.' },
+          { id: 'politics', icon: '🌍', name: 'Politics & international relations', desc: 'Understand how countries and institutions make decisions.', needs: ['curious', 'write', 'persuade'], skills: ['A second or third language', 'Reading the news critically', 'Writing clearly'], tryThis: 'Follow one international story for a week, comparing how three different outlets report it.' },
+          { id: 'writing', icon: '📰', name: 'Journalism & writing', desc: 'Find out what is true and tell people about it.', needs: ['write', 'curious', 'persuade'], skills: ['Interviewing', 'Fact-checking', 'Writing to a deadline'], tryThis: 'Interview someone in your community, and write a 300-word story about what you learned.' },
+          { id: 'culture', icon: '🏺', name: 'History, sociology & languages', desc: 'Study cultures, the past, and how groups of people behave.', needs: ['curious', 'write', 'patience'], skills: ['Research methods', 'Foreign languages', 'Using sources well'], tryThis: 'Pick a question about your town’s history, and try to answer it using real sources.' }
+        ]
+      },
+      education: {
+        icon: '🍎',
+        theme: 'helping others learn',
+        day: 'You try a new way of explaining a hard idea, and halfway through the lesson you can see it finally click for someone.',
+        hard: 'Explaining the same thing for the fifth time to someone who is not listening.',
+        hardWhy: 'Teaching takes a lot of repetition and patience, and you said that part would be tough day to day.',
+        subs: [
+          { id: 'primary', icon: '🧒', name: 'Early & primary teaching', desc: 'Help young children build their foundations.', needs: ['patience', 'empathy', 'create'], skills: ['Child development', 'Classroom activities', 'Working with parents'], tryThis: 'Volunteer at a children’s activity or help a younger relative with schoolwork for a week.' },
+          { id: 'subject', icon: '🧑‍🏫', name: 'Subject teaching', desc: 'Teach teenagers a subject you love.', needs: ['explain', 'patience', 'organise'], skills: ['Deep knowledge of one subject', 'Lesson planning', 'Speaking to a group'], tryThis: 'Tutor a younger student in your best subject, and ask them what helped most.' },
+          { id: 'support', icon: '💛', name: 'Special needs & counselling', desc: 'Support students who need something different.', needs: ['empathy', 'patience', 'explain'], skills: ['Active listening', 'Inclusive teaching', 'Staying calm'], tryThis: 'Ask your school counsellor what the job involves, and whether you can shadow any of it.' },
+          { id: 'training', icon: '🎓', name: 'Training & youth work', desc: 'Run workshops, camps and programmes outside the classroom.', needs: ['explain', 'organise', 'persuade'], skills: ['Facilitating groups', 'Event planning', 'Designing activities'], tryThis: 'Run a 20-minute workshop for friends on something you know well.' }
+        ]
+      }
+    };
+
+    const strengthNames = { logic: 'Logic', explain: 'Explaining things', empathy: 'Empathy', persuade: 'Persuading people', organise: 'Organising', create: 'Creating', write: 'Writing', patience: 'Patience', curious: 'Curiosity' };
+
+    /* ---------- Questions ---------- */
+
+    const PHASES = [
+      { id: 'you', label: 'You' },
+      { id: 'interests', label: 'Interests' },
+      { id: 'style', label: 'How you work' },
+      { id: 'reality', label: 'Reality check' },
+      { id: 'path', label: 'Your path' }
+    ];
+
+    const DEFAULT_GOAL = 'Explore my options';
+    const hello = (name, text) => name ? `${name}, ${text}` : text[0].toUpperCase() + text.slice(1);
+    const your = name => name ? `${name}'s` : 'your';
+
+    const CORE = [
+      {
+        id: 'certainty', phase: 'you', type: 'single', layout: 'one',
+        title: n => hello(n, 'be honest: how sure are you about what comes after grade 12?'),
+        hint: 'There is no wrong answer. This changes the plan you get at the end, not your match.',
+        options: [
+          { id: 'none', icon: '🌫️', label: 'No idea yet', sub: 'Everything is still open', tag: 'Still exploring' },
+          { id: 'ideas', icon: '🧭', label: 'I have a few ideas', sub: 'Nothing is decided yet', tag: 'Has a few ideas' },
+          { id: 'sure', icon: '🎯', label: 'Pretty sure, but I want to check', sub: 'I want to test what I think', tag: 'Testing a plan' }
+        ]
+      },
+      {
+        id: 'lean', phase: 'you', type: 'single',
+        when: a => a.certainty && a.certainty !== 'none',
+        title: () => 'Which direction are you leaning toward right now?',
+        hint: 'This does not affect your score. At the end, I will compare it with what your answers show.',
+        options: TRACKS.map(t => ({ id: t, icon: trackInfo[t].icon, label: facultyProfiles[t].name }))
+      },
+      {
+        id: 'subjects', phase: 'interests', type: 'multi', limit: 3,
+        title: () => 'Which subjects would you keep, even with no grade attached?',
+        hint: 'Choose up to 3. Pick the ones you enjoy, not only the ones you score well in.',
+        options: [
+          { id: 'math', label: 'Math', w: { tech: 3, business: 1 }, tag: 'Enjoys math', why: 'You would keep math even with no grade attached.' },
+          { id: 'informatics', label: 'Informatics', w: { tech: 3, design: 0.5 }, tag: 'Enjoys informatics', why: 'You would keep informatics even with no grade attached.' },
+          { id: 'physics', label: 'Physics', w: { tech: 3 }, tag: 'Enjoys physics', why: 'You would keep physics even with no grade attached.' },
+          { id: 'biology', label: 'Biology', w: { health: 3 }, tag: 'Enjoys biology', why: 'You would keep biology even with no grade attached.' },
+          { id: 'chemistry', label: 'Chemistry', w: { health: 2.5, tech: 0.5 }, tag: 'Enjoys chemistry', why: 'You would keep chemistry even with no grade attached.' },
+          { id: 'psychology', label: 'Psychology', w: { health: 1.5, education: 1.5, humanities: 1 }, tag: 'Enjoys psychology', why: 'Psychology is a subject you would choose freely.' },
+          { id: 'literature', label: 'Literature', w: { humanities: 2.5, education: 1, design: 0.5 }, tag: 'Enjoys literature', why: 'Literature is a subject you would choose freely.' },
+          { id: 'languages', label: 'Foreign languages', w: { humanities: 2, education: 2 }, tag: 'Enjoys languages', why: 'You enjoy learning foreign languages for their own sake.' },
+          { id: 'history', label: 'History & geography', w: { humanities: 3, education: 0.5 }, tag: 'Enjoys history', why: 'You would keep history and geography even with no grade attached.' },
+          { id: 'civics', label: 'Sociology & civics', w: { humanities: 2.5, business: 0.5, education: 0.5 }, tag: 'Enjoys sociology', why: 'Sociology and civics hold your interest without needing a grade.' },
+          { id: 'economics', label: 'Economics', w: { business: 3 }, tag: 'Enjoys economics', why: 'You would keep economics even with no grade attached.' },
+          { id: 'entrepreneurship', label: 'Entrepreneurship', w: { business: 3 }, tag: 'Enjoys entrepreneurship', why: 'Entrepreneurship is a subject you would choose freely.' },
+          { id: 'art', label: 'Art & music', w: { design: 3 }, tag: 'Enjoys art & music', why: 'You would keep art and music even with no grade attached.' },
+          { id: 'media', label: 'Media & digital design', w: { design: 3, tech: 0.5 }, tag: 'Enjoys digital media', why: 'Media and digital design are subjects you would choose freely.' }
+        ]
+      },
+      {
+        id: 'deck', phase: 'interests', type: 'deck',
+        title: () => 'Does this sound like you?',
+        hint: 'Go with your first reaction. Swipe the card or use the buttons.',
+        items: [
+          { id: 'd_design', text: 'I lose track of time when I am making something: a drawing, a video, a song, a layout.', w: { design: 3 }, tag: 'Loses time making things', why: 'You lose track of time when you are making something.' },
+          { id: 'd_health', text: 'When someone is hurt or unwell, I would rather step in than step back.', w: { health: 3 }, tag: 'Steps in to help', why: 'When someone is hurt or unwell, your instinct is to step in.' },
+          { id: 'd_tech', text: 'I like taking things apart, whether code, gadgets or problems, to see how they work.', w: { tech: 3 }, tag: 'Takes things apart', why: 'You like taking things apart to see how they work.' },
+          { id: 'd_education', text: 'Friends come to me when they do not understand something, and I enjoy explaining it.', w: { education: 3 }, tag: 'Friends ask for help', why: 'Friends come to you when they are stuck, and you enjoy explaining things.' },
+          { id: 'd_business', text: 'I notice ways to run something better or make money from it, and I want to try them.', w: { business: 3 }, tag: 'Spots opportunities', why: 'You notice ways to run things better, and you want to try them.' },
+          { id: 'd_humanities', text: 'I could happily spend an hour reading or arguing about why people and societies act as they do.', w: { humanities: 3 }, tag: 'Curious about society', why: 'You could spend an hour on why people and societies act as they do.' }
+        ]
+      },
+      {
+        id: 'scenario', phase: 'interests', type: 'single',
+        title: n => hello(n, 'your class has one week to run a big charity event. Which job do you grab first?'),
+        options: [
+          { id: 'site', icon: '🛠️', label: 'Build the sign-up site and ticket system', w: { tech: 3 }, tag: 'Grabs the build job', why: 'Given a free choice on a team, you went straight for building the system.' },
+          { id: 'budget', icon: '🤝', label: 'Set the budget and win over sponsors', w: { business: 3 }, tag: 'Grabs the budget', why: 'Given a free choice on a team, you went straight for the budget and sponsors.' },
+          { id: 'poster', icon: '🎨', label: 'Create the posters and the promo video', w: { design: 3 }, tag: 'Grabs the creative', why: 'Given a free choice on a team, you went straight for the creative work.' },
+          { id: 'volunteers', icon: '🗣️', label: 'Train the volunteers on what to do', w: { education: 3, business: 0.5 }, tag: 'Trains the team', why: 'Given a free choice on a team, you chose to train the other volunteers.' },
+          { id: 'story', icon: '✍️', label: 'Find out who needs help most, and tell their story', w: { humanities: 3, design: 0.5 }, tag: 'Tells the story', why: 'Given a free choice on a team, you wanted to find out who needs help and tell their story.' },
+          { id: 'firstaid', icon: '⛑️', label: 'Run the first aid and wellbeing corner', w: { health: 3, education: 0.5 }, tag: 'Looks after people', why: 'Given a free choice on a team, you chose to look after people on the day.' }
+        ]
+      },
+      {
+        id: 'pair_a', phase: 'style', type: 'pair',
+        title: () => 'Which would make you feel better at the end of a day?',
+        options: [
+          { id: 'puzzle', icon: '🧩', label: 'I cracked a problem nobody else could solve', w: { tech: 3, business: 1 }, tag: 'Driven by puzzles', why: 'Cracking a problem nobody else could solve is what makes a good day for you.' },
+          { id: 'person', icon: '🫶', label: 'I helped someone get through a hard day', w: { health: 3, education: 2, humanities: 1 }, tag: 'Driven by people', why: 'Helping someone through a hard day is what makes a good day for you.' }
+        ]
+      },
+      {
+        id: 'pair_b', phase: 'style', type: 'pair',
+        title: () => 'Which would you rather hand in?',
+        options: [
+          { id: 'right', icon: '✅', label: 'A solution I can prove is right', w: { tech: 2, health: 2, business: 1 }, tag: 'Likes clear answers', why: 'You prefer work where you can prove the answer is right.' },
+          { id: 'mine', icon: '💡', label: 'Something original, with no single right answer', w: { design: 3, humanities: 2 }, tag: 'Likes open questions', why: 'You prefer original work with no single right answer.' }
+        ]
+      },
+      { id: 'insight', phase: 'style', type: 'insight' },
+      {
+        id: 'pair_c', phase: 'style', type: 'pair',
+        title: () => 'In a group project, where do you usually end up?',
+        options: [
+          { id: 'front', icon: '📢', label: 'At the front, getting people moving', w: { business: 3, education: 2 }, tag: 'Leads from the front', why: 'In a group, you end up at the front getting people moving.' },
+          { id: 'deep', icon: '🔍', label: 'Deep in the details, getting it right', w: { tech: 2, humanities: 2, design: 1, health: 1 }, tag: 'Goes deep on details', why: 'In a group, you end up deep in the details getting them right.' }
+        ]
+      },
+      {
+        id: 'rank', phase: 'style', type: 'rank',
+        title: n => hello(n, 'what matters most in your future job?'),
+        hint: 'Tap these in order, starting with what matters most. Tap again to undo.',
+        options: [
+          { id: 'difference', label: 'Making a visible difference to people', w: { health: 3, education: 3, humanities: 1.5 }, tag: 'Wants to make a difference', why: 'Making a visible difference to people is your top priority for work.' },
+          { id: 'income', label: 'A good, steady income', w: { business: 3, tech: 2, health: 1 }, tag: 'Values a steady income', why: 'A good, steady income is your top priority for work.' },
+          { id: 'freedom', label: 'Creative freedom', w: { design: 3, business: 1, tech: 0.5 }, tag: 'Values creative freedom', why: 'Creative freedom is your top priority for work.' },
+          { id: 'understanding', label: 'Understanding how things really work', w: { tech: 2, humanities: 3, health: 1 }, tag: 'Wants to understand', why: 'Understanding how things really work is your top priority for work.' }
+        ]
+      },
+      {
+        id: 'strengths', phase: 'style', type: 'multi', limit: 3,
+        title: () => 'What would your friends say you are good at?',
+        hint: 'Choose up to 3. I will use these to show what you already have, and what to build next.',
+        options: [
+          { id: 'logic', label: 'Logic', w: { tech: 2, business: 0.5 }, tag: 'Strength: logic', why: 'Friends would say you think logically.' },
+          { id: 'explain', label: 'Explaining things', w: { education: 2.5, humanities: 0.5 }, tag: 'Strength: explaining', why: 'Friends would say you are good at explaining things.' },
+          { id: 'empathy', label: 'Empathy', w: { health: 2, education: 1 }, tag: 'Strength: empathy', why: 'Friends would say you understand how people feel.' },
+          { id: 'persuade', label: 'Persuading people', w: { business: 2.5, humanities: 0.5 }, tag: 'Strength: persuading', why: 'Friends would say you can persuade people.' },
+          { id: 'organise', label: 'Organising', w: { business: 1.5, education: 1 }, tag: 'Strength: organising', why: 'Friends would say you keep things organised.' },
+          { id: 'create', label: 'Creating', w: { design: 2.5 }, tag: 'Strength: creating', why: 'Friends would say you are creative.' },
+          { id: 'write', label: 'Writing', w: { humanities: 2, design: 0.5 }, tag: 'Strength: writing', why: 'Friends would say you write well.' },
+          { id: 'patience', label: 'Patience', w: { education: 1.5, health: 1 }, tag: 'Strength: patience', why: 'Friends would say you are patient.' },
+          { id: 'curious', label: 'Curiosity', w: { tech: 1, health: 1, humanities: 1 }, tag: 'Strength: curiosity', why: 'Friends would say you are curious about everything.' }
+        ]
+      },
+      {
+        id: 'math', phase: 'reality', type: 'single', layout: 'three',
+        title: () => 'How do you really feel about math?',
+        hint: 'Some paths depend on it heavily, so an honest answer here will save you trouble later.',
+        options: [
+          { id: 'avoid', icon: '😬', label: 'I avoid it', w: { tech: -2, business: -1 }, tag: 'Avoids math' },
+          { id: 'ok', icon: '🙂', label: 'I can manage', w: {}, tag: 'Manages math' },
+          { id: 'love', icon: '🤓', label: 'I like it', w: { tech: 2, business: 1 }, tag: 'Likes math', why: 'You told me you like math, and a lot of this path relies on it.' }
+        ]
+      },
+      {
+        id: 'study', phase: 'reality', type: 'single',
+        title: () => 'How long do you want to keep studying after school?',
+        hint: 'This does not change your match. It changes which options I point you to.',
+        options: [
+          { id: 'short', icon: '⚡', label: 'As short as possible', sub: 'Courses or training, then work', tag: 'Wants a short route' },
+          { id: 'bachelor', icon: '🎓', label: 'A normal bachelor’s degree', sub: 'About 3 to 4 years', tag: 'Plans a bachelor’s' },
+          { id: 'long', icon: '🔬', label: 'As long as it takes', sub: '5 years or more is fine', tag: 'Open to long study' },
+          { id: 'unsure', icon: '🤷', label: 'I am not sure yet', tag: 'Unsure on study length' }
+        ]
+      },
+      {
+        id: 'where', phase: 'reality', type: 'single', layout: 'three',
+        title: () => 'Where do you see yourself studying?',
+        options: [
+          { id: 'kosovo', icon: '🏠', label: 'In Kosovo', tag: 'Staying in Kosovo' },
+          { id: 'abroad', icon: '✈️', label: 'Abroad', tag: 'Looking abroad' },
+          { id: 'open', icon: '🌍', label: 'I am open to both', tag: 'Open on location' }
+        ]
+      },
+      {
+        id: 'goal', phase: 'reality', type: 'single',
+        when: () => !savedGoal(),
+        title: n => hello(n, 'what would help you most in the next few months?'),
+        options: [
+          { id: 'Explore my options', icon: '🧭', label: 'Explore my options', tag: 'Goal: explore' },
+          { id: 'Learn a new skill', icon: '🌱', label: 'Learn a new skill', tag: 'Goal: new skill' },
+          { id: 'Prepare for university', icon: '🎓', label: 'Prepare for university', tag: 'Goal: university' },
+          { id: 'Find an internship', icon: '💼', label: 'Find an internship', tag: 'Goal: internship' },
+          { id: 'Find a part-time job', icon: '🕒', label: 'Find a part-time job', tag: 'Goal: part-time job' },
+          { id: 'Meet a mentor', icon: '🫶', label: 'Meet a mentor', tag: 'Goal: find a mentor' }
+        ]
+      }
+    ];
+
+    function dayStep(contenders) {
+      return {
+        id: 'day:' + contenders.join(','), phase: 'path', type: 'single', layout: 'one', adaptive: true,
+        title: () => 'It is a Tuesday, five years from now. Which day do you want?',
+        hint: 'These are the paths your answers are closest to, so this one counts for a lot.',
+        options: contenders.map(t => ({
+          id: t, icon: trackInfo[t].icon, label: trackInfo[t].day, w: { [t]: 3 },
+          tag: `Tuesday pick: ${facultyProfiles[t].direction}`,
+          why: `When you pictured a normal Tuesday five years from now, this was the day you wanted.`
+        }))
+      };
+    }
+
+    function deepStep(track) {
+      return {
+        id: 'deep:' + track, phase: 'path', type: 'single', adaptive: true,
+        title: () => `Inside ${facultyProfiles[track].name}, which area pulls you most?`,
+        hint: 'If none of these feels right, say so. I will look at your next closest path instead.',
+        options: trackInfo[track].subs.map(s => ({
+          id: s.id, icon: s.icon, label: s.name, sub: s.desc, w: { [track]: 2 },
+          tag: `Drawn to ${s.name.toLowerCase()}`,
+          why: `You picked out ${s.name.toLowerCase()} when you saw what this field actually includes.`
+        })).concat([{ id: 'none', icon: '🙅', label: 'None of these feels like me', w: { [track]: -4 }, tag: `Ruled out ${facultyProfiles[track].direction}` }])
+      };
+    }
+
+    function hardStep(track) {
+      return {
+        id: 'hard:' + track, phase: 'path', type: 'single', layout: 'one', adaptive: true,
+        title: () => 'Every path has a hard part. Could you live with this one?',
+        quote: trackInfo[track].hard,
+        options: [
+          { id: 'fine', icon: '💪', label: 'Yes, I could enjoy that', w: { [track]: 3 }, tag: 'Accepts the hard part', why: 'You looked at the hardest part of this path, and said you could enjoy it.' },
+          { id: 'learn', icon: '🌱', label: 'Not yet, but I could learn to', w: { [track]: 1 }, tag: 'Willing to grow' },
+          { id: 'no', icon: '🛑', label: 'Honestly, no', w: { [track]: -3 }, tag: 'Wary of the hard part' }
+        ]
+      };
+    }
+
+    const DECK_FACTOR = { no: -1, some: 0.3, yes: 1 };
+    const RANK_FACTOR = [1, 0.6, 0.25, 0];
+    const FIT_SOFTEN = 2;
+
+    /* ---------- Scoring ---------- */
+
+    function isAnswered(step, a) {
+      const value = a[step.id];
+      if (step.type === 'deck') return !!value && Object.keys(value).length === step.items.length;
+      if (step.type === 'multi') return Array.isArray(value) && value.length > 0;
+      if (step.type === 'rank') return Array.isArray(value) && value.length === step.options.length;
+      return value !== undefined;
+    }
+
+    function scaleWeights(w, factor) {
+      return Object.fromEntries(Object.entries(w).map(([t, v]) => [t, v * factor]));
+    }
+
+    function effects(step, a) {
+      const value = a[step.id];
+      if (value === undefined) return [];
+      if (step.type === 'single' || step.type === 'pair') {
+        const opt = step.options.find(o => o.id === value);
+        return opt ? [{ w: opt.w || {}, why: opt.why, tag: opt.tag, id: step.id }] : [];
+      }
+      if (step.type === 'multi') {
+        return value.map(id => step.options.find(o => o.id === id)).filter(Boolean)
+          .map(o => ({ w: o.w || {}, why: o.why, tag: o.tag, id: step.id }));
+      }
+      if (step.type === 'deck') {
+        return step.items.filter(i => value[i.id]).map(i => ({
+          w: scaleWeights(i.w, DECK_FACTOR[value[i.id]]),
+          why: value[i.id] === 'yes' ? i.why : null,
+          tag: value[i.id] === 'yes' ? i.tag : null,
+          id: i.id
+        }));
+      }
+      if (step.type === 'rank') {
+        return value.map((id, i) => {
+          const o = step.options.find(opt => opt.id === id);
+          return { w: scaleWeights(o.w, RANK_FACTOR[i]), why: i === 0 ? o.why : null, tag: i === 0 ? o.tag : null, id: step.id };
+        });
+      }
+      return [];
+    }
+
+    const mean = values => values.reduce((sum, v) => sum + v, 0) / values.length;
+    const spread = values => { const m = mean(values); return values.reduce((sum, v) => sum + (v - m) ** 2, 0); };
+
+    // What a question would add for a track if someone answered at random: its average
+    // and variance. Comparing answers against this keeps the paths fair. Otherwise a path
+    // that appears in more two-option questions wins more often purely by chance.
+    function chance(step, track, a) {
+      const weight = o => (o.w && o.w[track]) || 0;
+      if (step.type === 'single' || step.type === 'pair') {
+        const values = step.options.map(weight);
+        return [mean(values), spread(values) / values.length];
+      }
+      if (step.type === 'deck') {
+        const factors = Object.values(DECK_FACTOR);
+        const rated = step.items.filter(i => (a[step.id] || {})[i.id]);
+        return rated.reduce(([m, v], i) => {
+          const w = i.w[track] || 0;
+          return [m + w * mean(factors), v + w * w * spread(factors) / factors.length];
+        }, [0, 0]);
+      }
+      // Multi and rank both hand out a fixed set of slots across the options.
+      const slots = step.type === 'rank'
+        ? RANK_FACTOR
+        : step.options.map((_, i) => (i < step.limit ? 1 : 0));
+      const values = step.options.map(weight);
+      const size = values.length;
+      return [size * mean(values) * mean(slots), spread(values) * spread(slots) / (size - 1)];
+    }
+
+    // Standard normal curve, used to turn "how far above chance" into a 0 to 100 match.
+    function normalShare(z) {
+      const t = 1 / (1 + 0.2316419 * Math.abs(z));
+      const d = 0.3989423 * Math.exp(-z * z / 2);
+      const tail = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return z > 0 ? 1 - tail : tail;
+    }
+
+    function score(steps, a) {
+      const raw = {}, expected = {}, variance = {};
+      TRACKS.forEach(t => { raw[t] = 0; expected[t] = 0; variance[t] = 0; });
+      const contributions = [];
+
+      steps.forEach(step => {
+        if (a[step.id] === undefined || step.type === 'insight') return;
+        effects(step, a).forEach(effect => {
+          Object.entries(effect.w).forEach(([t, v]) => {
+            raw[t] += v;
+            contributions.push({ track: t, value: v, why: effect.why, id: effect.id });
+          });
+        });
+        TRACKS.forEach(t => {
+          const [m, v] = chance(step, t, a);
+          expected[t] += m;
+          variance[t] += v;
+        });
+      });
+
+      const fit = {};
+      TRACKS.forEach(t => {
+        const z = variance[t] > 0 ? (raw[t] - expected[t]) / Math.sqrt(variance[t]) : 0;
+        fit[t] = Math.min(97, Math.max(3, normalShare(z / FIT_SOFTEN) * 100));
+      });
+      return { fit, contributions, ranked: [...TRACKS].sort((x, y) => fit[y] - fit[x]) };
+    }
+
+    // The question order depends on the answers so far. The list stops at the first
+    // unanswered question, and later questions are worked out once it is answered.
+    function buildFlow(a) {
+      const list = [];
+      for (const step of CORE) {
+        if (step.when && !step.when(a)) continue;
+        list.push(step);
+        if (!isAnswered(step, a)) return list;
+      }
+
+      const coreRank = score(list, a);
+      const contenders = coreRank.ranked.slice(0, 2);
+      const third = coreRank.ranked[2];
+      if (coreRank.fit[contenders[1]] - coreRank.fit[third] <= 6) contenders.push(third);
+      const day = dayStep(contenders);
+      list.push(day);
+      if (!isAnswered(day, a)) return list;
+
+      const first = score(list, a).ranked[0];
+      const firstDeep = deepStep(first);
+      list.push(firstDeep);
+      if (!isAnswered(firstDeep, a)) return list;
+
+      let chosen = a[firstDeep.id] !== 'none' ? first : null;
+      if (!chosen) {
+        const next = score(list, a).ranked.find(t => t !== first);
+        const nextDeep = deepStep(next);
+        list.push(nextDeep);
+        if (!isAnswered(nextDeep, a)) return list;
+        chosen = a[nextDeep.id] !== 'none' ? next : score(list, a).ranked[0];
+      }
+
+      list.push(hardStep(chosen));
+      return list;
+    }
+
+    function estimateTotal(a) {
+      const coreCount = CORE.filter(s => !s.when || s.when(a)).length;
+      const secondDeep = Object.keys(a).filter(k => k.startsWith('deep:') && a[k] === 'none').length ? 1 : 0;
+      return coreCount + 3 + secondDeep;
+    }
+
+    /* ---------- Storage ---------- */
+
+    const PROGRESS_KEY = 'quizProgress';
+
+    function readStore(key) {
+      try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (error) { return null; }
+    }
+    function writeStore(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (error) { console.error('Quiz storage error', error); }
+    }
+    function clearStore(key) {
+      try { localStorage.removeItem(key); } catch (error) { console.error('Quiz storage error', error); }
+    }
+    function savedGoal() {
+      const profile = readStore('studentProfile');
+      return profile && profile.goal && profile.goal !== DEFAULT_GOAL ? profile.goal : null;
+    }
+
+    /* ---------- State + helpers ---------- */
+
+    const state = { name: '', answers: {}, pos: 0, locked: false };
+
+    const stage = document.getElementById('stage');
+    const layout = document.getElementById('layout');
+    const progressBox = document.getElementById('progress');
+    const learnedBox = document.getElementById('learned');
+    const MASCOT = 'finalblob.gif';
+
+    const esc = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    function make(html) {
+      const box = document.createElement('div');
+      box.innerHTML = html.trim();
+      return box.firstElementChild;
+    }
+    const tickSvg = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg>';
+    const list2 = items => items.length < 2 ? items.join('') : items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1];
+
+    /* ---------- Radar ---------- */
+
+    function createRadar(svg, values) {
+      const center = 130, radius = 92;
+      const point = (i, r) => {
+        const angle = -Math.PI / 2 + i * (Math.PI * 2 / TRACKS.length);
+        return [center + Math.cos(angle) * r, center + Math.sin(angle) * r];
+      };
+      const ring = r => TRACKS.map((_, i) => point(i, r).map(n => n.toFixed(1)).join(',')).join(' ');
+      svg.innerHTML = [0.34, 0.67, 1].map(k => `<polygon class="grid" points="${ring(radius * k)}"/>`).join('')
+        + TRACKS.map((_, i) => { const p = point(i, radius); return `<line class="grid" x1="${center}" y1="${center}" x2="${p[0]}" y2="${p[1]}"/>`; }).join('')
+        + '<polygon class="shape"/>'
+        + TRACKS.map(() => '<circle class="dot" r="4.5"/>').join('')
+        + TRACKS.map((t, i) => { const p = point(i, radius + 20); return `<text x="${p[0]}" y="${p[1]}">${trackInfo[t].icon}</text>`; }).join('');
+
+      const shape = svg.querySelector('.shape');
+      const dots = svg.querySelectorAll('.dot');
+      const live = Object.assign({}, values);
+      const draw = () => {
+        const points = TRACKS.map((t, i) => point(i, radius * Math.max(0.08, live[t] / 100)));
+        shape.setAttribute('points', points.map(p => p.map(n => n.toFixed(1)).join(',')).join(' '));
+        dots.forEach((dot, i) => { dot.setAttribute('cx', points[i][0]); dot.setAttribute('cy', points[i][1]); });
+      };
+      draw();
+      return {
+        set(next, duration = 0.9) {
+          gsap.to(live, { ...next, duration, ease: 'elastic.out(1, 0.75)', overwrite: true, onUpdate: draw });
+        }
+      };
+    }
+
+    const zeros = Object.fromEntries(TRACKS.map(t => [t, 0]));
+    const liveRadar = createRadar(document.getElementById('liveRadar'), zeros);
+
+    /* ---------- Side panel + progress ---------- */
+
+    function answeredSteps() {
+      return buildFlow(state.answers).filter(s => state.answers[s.id] !== undefined);
+    }
+
+    function syncPanel() {
+      const steps = answeredSteps();
+      liveRadar.set(steps.length ? score(steps, state.answers).fit : zeros);
+
+      const tags = [];
+      steps.forEach(step => effects(step, state.answers).forEach(e => { if (e.tag && !tags.includes(e.tag)) tags.push(e.tag); }));
+      const shown = tags.slice(-10);
+
+      learnedBox.querySelectorAll('[data-tag], .empty-note').forEach(node => {
+        if (!shown.includes(node.dataset.tag)) node.remove();
+      });
+      if (!shown.length) {
+        learnedBox.innerHTML = '<p class="empty-note">Your answers will build your profile here as you go.</p>';
+        return;
+      }
+      const fresh = [];
+      shown.forEach(tag => {
+        if ([...learnedBox.children].some(node => node.dataset.tag === tag)) return;
+        const chip = document.createElement('span');
+        chip.className = 'tag';
+        chip.dataset.tag = tag;
+        chip.textContent = tag;
+        learnedBox.append(chip);
+        fresh.push(chip);
+      });
+      if (fresh.length) gsap.from(fresh, { scale: 0.4, autoAlpha: 0, duration: 0.5, delay: 0.25, stagger: 0.06, ease: 'back.out(2)' });
+    }
+
+    function flyFrom(element) {
+      if (getComputedStyle(document.getElementById('side')).display === 'none') return;
+      const from = element.getBoundingClientRect();
+      const to = document.getElementById('liveRadar').getBoundingClientRect();
+      const dot = document.createElement('div');
+      dot.className = 'fly';
+      document.body.append(dot);
+      gsap.set(dot, { x: from.left + from.width / 2, y: from.top + from.height / 2 });
+      gsap.timeline({ onComplete: () => dot.remove() })
+        .to(dot, { x: to.left + to.width / 2, duration: 0.55, ease: 'power2.inOut' }, 0)
+        .to(dot, { y: to.top + to.height / 2, duration: 0.55, ease: 'power3.in' }, 0)
+        .to(dot, { scale: 0.3, duration: 0.15 }, 0.42);
+    }
+
+    document.getElementById('phases').innerHTML = PHASES.map(p => `
+      <div class="phase" data-phase="${p.id}"><div class="phase-track"><span class="phase-fill"></span></div><small>${p.label}</small></div>
+    `).join('');
+
+    function syncProgress(step) {
+      const total = Math.max(estimateTotal(state.answers), state.pos + 1);
+      const flow = buildFlow(state.answers);
+      const questionNumber = flow.slice(0, state.pos + 1).filter(s => s.type !== 'insight').length;
+      const questionTotal = total - 1;
+      document.getElementById('progressLabel').textContent = step.type === 'insight'
+        ? 'Quick check-in'
+        : `Question ${questionNumber} of about ${Math.max(questionTotal, questionNumber)}`;
+      const left = Math.max(1, Math.ceil((total - state.pos) * 12 / 60));
+      document.getElementById('progressTime').textContent = `About ${left} min left`;
+
+      const current = PHASES.findIndex(p => p.id === step.phase);
+      document.querySelectorAll('.phase').forEach((node, i) => {
+        node.classList.toggle('on', i <= current);
+        let share = i < current ? 1 : 0;
+        if (i === current) {
+          const inPhase = CORE.filter(s => s.phase === step.phase && (!s.when || s.when(state.answers)));
+          const size = step.phase === 'path' ? 3 : Math.max(inPhase.length, 1);
+          const before = flow.slice(0, state.pos).filter(s => s.phase === step.phase).length;
+          share = Math.min(1, (before + 0.5) / size);
+        }
+        gsap.to(node.querySelector('.phase-fill'), { scaleX: share, duration: 0.7 });
+      });
+    }
+
+    /* ---------- Screen transitions ---------- */
+
+    function enter(screen, direction = 1) {
+      const tl = gsap.timeline();
+      const heading = screen.querySelector('h1');
+      if (heading) {
+        const split = SplitText.create(heading, { type: 'lines', mask: 'lines' });
+        gsap.set(split.masks, { paddingBottom: '0.16em', marginBottom: '-0.16em' });
+        tl.from(split.lines, { yPercent: 118, duration: 0.65, stagger: 0.07, onComplete: () => split.revert() }, 0);
+      }
+      const soft = screen.querySelectorAll('.eyebrow, .hint, .step-foot');
+      if (soft.length) tl.from(soft, { autoAlpha: 0, y: 10, duration: 0.45, clearProps: 'transform,opacity,visibility' }, 0.12);
+
+      const versus = screen.querySelectorAll('.versus .opt');
+      if (versus.length) {
+        tl.from(versus[0], { x: -50 * direction, autoAlpha: 0, duration: 0.6, clearProps: 'transform,opacity,visibility' }, 0.15)
+          .from(versus[1], { x: 50 * direction, autoAlpha: 0, duration: 0.6, clearProps: 'transform,opacity,visibility' }, 0.15)
+          .from(screen.querySelector('.or'), { scale: 0, rotation: -120, duration: 0.5, ease: 'back.out(2.4)', clearProps: 'transform' }, 0.3);
+      } else {
+        const items = screen.querySelectorAll('.opts .opt, .chips .chip-opt, .rank .opt');
+        if (items.length) {
+          tl.from(items, {
+            y: 20 * direction, autoAlpha: 0, scale: 0.97, duration: 0.5,
+            stagger: { each: items.length > 8 ? 0.025 : 0.055 },
+            clearProps: 'transform,opacity,visibility'
+          }, 0.14);
+        }
+      }
+      return tl;
+    }
+
+    function swapTo(screen, direction = 1, afterEnter) {
+      state.locked = true;
+      const old = stage.firstElementChild;
+      const startHeight = stage.offsetHeight;
+      const place = () => {
+        if (old) old.remove();
+        stage.append(screen);
+        window.scrollTo(0, Math.min(window.scrollY, Math.max(0, stage.offsetTop - 16)));
+        if (startHeight) gsap.fromTo(stage, { height: startHeight }, { height: 'auto', duration: 0.45, clearProps: 'height' });
+        enter(screen, direction);
+        const heading = screen.querySelector('h1, h2');
+        if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+        state.locked = false;
+        if (afterEnter) afterEnter();
+      };
+      if (old) gsap.to(old, { x: -36 * direction, autoAlpha: 0, duration: 0.26, ease: 'power2.in', onComplete: place });
+      else place();
+    }
+
+    /* ---------- Intro ---------- */
+
+    function showIntro() {
+      progressBox.style.display = 'none';
+      layout.classList.remove('with-side');
+      stage.classList.remove('bare');
+
+      const profile = readStore('studentProfile');
+      const saved = readStore('futureMatch');
+      const progress = readStore(PROGRESS_KEY);
+      state.name = (progress && progress.name) || (saved && saved.name !== 'Future explorer' && saved.name) || (profile && profile.name) || '';
+
+      let returning = '';
+      if (progress && progress.answers && Object.keys(progress.answers).length) {
+        returning = `<div class="returning"><span>You have a quiz in progress. Your answers are saved.</span><button class="btn btn-primary" id="resumeBtn" type="button">Continue where I left off</button></div>`;
+      } else if (saved && facultyProfiles[saved.faculty]) {
+        const when = saved.savedAt ? ` from ${new Date(saved.savedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}` : '';
+        returning = `<div class="returning"><span>Your last result${esc(when)}: <b>${esc(facultyProfiles[saved.faculty].name)}</b></span>${saved.answers ? '<button class="btn btn-soft" id="viewBtn" type="button">See full result</button>' : ''}</div>`;
+      }
+
+      const screen = make(`
+        <div class="screen intro">
+          <div>
+            <div class="eyebrow">Personalized quiz</div>
+            <h1>Find your strongest path.</h1>
+            <p class="hint">The questions change based on your answers. At the end, you get a direction, the reasons behind it, and a plan for this week.</p>
+            <div class="facts">
+              <span class="tag">⏱ 3 to 4 minutes</span>
+              <span class="tag">🔀 Adapts as you answer</span>
+              <span class="tag">🔒 Stays on this device</span>
+            </div>
+            <form id="startForm">
+              <label class="field-label" for="studentName">What should I call you? (optional)</label>
+              <div class="start-row">
+                <input id="studentName" type="text" maxlength="30" autocomplete="given-name" placeholder="Your first name" value="${esc(state.name)}" />
+                <button class="btn btn-primary" type="submit">${progress ? 'Start over' : 'Start the quiz'} →</button>
+              </div>
+            </form>
+            ${returning}
+          </div>
+          <div class="stagey" id="stagey">
+            <img class="mascot" src="${MASCOT}" alt="A smiling NextStep mascot with headphones and stacks of books" />
+            ${TRACKS.map(t => `<span class="orbit-tag" aria-hidden="true">${trackInfo[t].icon} ${esc(facultyProfiles[t].direction)}</span>`).join('')}
+          </div>
+        </div>
+      `);
+
+      screen.querySelector('#startForm').addEventListener('submit', event => {
+        event.preventDefault();
+        state.name = screen.querySelector('#studentName').value.trim();
+        state.answers = {};
+        state.pos = 0;
+        clearStore(PROGRESS_KEY);
+        startQuestions();
+      });
+      const resume = screen.querySelector('#resumeBtn');
+      if (resume) resume.addEventListener('click', () => {
+        state.name = screen.querySelector('#studentName').value.trim();
+        state.answers = progress.answers;
+        state.pos = Math.min(progress.pos || 0, buildFlow(state.answers).length - 1);
+        startQuestions();
+      });
+      const view = screen.querySelector('#viewBtn');
+      if (view) view.addEventListener('click', () => {
+        state.name = saved.name || '';
+        state.answers = saved.answers;
+        showResults(false);
+      });
+
+      swapTo(screen, 1, () => {
+        const tags = screen.querySelectorAll('.orbit-tag');
+        const mascot = screen.querySelector('.mascot');
+        gsap.from(mascot, { scale: 0.7, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.6)' });
+        if (calm) {
+          tags.forEach(tag => { tag.style.display = 'none'; });
+          return;
+        }
+        // Each label follows the same ellipse, spaced evenly, so they circle the mascot.
+        const orbit = { turn: 0 };
+        const place = () => tags.forEach((tag, i) => {
+          const angle = orbit.turn + i * (Math.PI * 2 / tags.length);
+          const box = screen.querySelector('#stagey');
+          gsap.set(tag, { xPercent: -50, yPercent: -50, x: Math.cos(angle) * box.offsetWidth * 0.38, y: Math.sin(angle) * 140, zIndex: Math.sin(angle) > 0 ? 2 : 1 });
+        });
+        place();
+        const spin = gsap.to(orbit, { turn: Math.PI * 2, duration: 40, ease: 'none', repeat: -1, onUpdate: () => {
+          if (!screen.isConnected) { spin.kill(); return; }
+          place();
+        } });
+        gsap.from(tags, { autoAlpha: 0, scale: 0.5, duration: 0.6, delay: 0.3, stagger: 0.08, ease: 'back.out(2)' });
+      });
+    }
+
+    function startQuestions() {
+      progressBox.style.display = 'block';
+      gsap.from(progressBox, { autoAlpha: 0, y: -10, duration: 0.4, clearProps: 'transform,opacity' });
+      showStep(1);
+    }
+
+    /* ---------- Question rendering ---------- */
+
+    function currentStep() {
+      return buildFlow(state.answers)[state.pos];
+    }
+
+    function showStep(direction = 1) {
+      const step = currentStep();
+      layout.classList.add('with-side');
+      syncProgress(step);
+      syncPanel();
+      writeStore(PROGRESS_KEY, { name: state.name, answers: state.answers, pos: state.pos });
+
+      const render = { single: renderChoice, pair: renderPair, multi: renderMulti, deck: renderDeck, rank: renderRank, insight: renderInsight }[step.type];
+      swapTo(render(step), direction, () => {
+        if (step.type === 'deck') mountDeck(step);
+      });
+    }
+
+    function advance() {
+      if (state.locked) return;
+      const flow = buildFlow(state.answers);
+      state.pos += 1;
+      if (state.pos >= flow.length) {
+        showAnalysing();
+        return;
+      }
+      showStep(1);
+    }
+
+    function goBack() {
+      if (state.locked) return;
+      const hook = stage.firstElementChild && stage.firstElementChild.onBack;
+      if (hook && hook()) return;
+      if (state.pos === 0) {
+        writeStore(PROGRESS_KEY, { name: state.name, answers: state.answers, pos: 0 });
+        showIntro();
+        return;
+      }
+      state.pos -= 1;
+      // A finished deck reopens on its last card so that card can be re-rated.
+      const step = currentStep();
+      if (step.type === 'deck' && isAnswered(step, state.answers)) {
+        const rated = { ...state.answers[step.id] };
+        delete rated[step.items[step.items.length - 1].id];
+        state.answers[step.id] = rated;
+      }
+      showStep(-1);
+    }
+
+    function stepHead(step, kicker) {
+      const hint = step.hint ? `<p class="hint">${esc(step.hint)}</p>` : '';
+      const quote = step.quote ? `<p class="hint" style="font-size:1.1rem; font-weight:700; color:var(--primary)">“${esc(step.quote)}”</p>` : '';
+      const label = kicker || (step.adaptive ? 'Picked for you' : PHASES.find(p => p.id === step.phase).label);
+      return `<div class="eyebrow">${esc(label)}</div><h1>${esc(step.title(state.name))}</h1>${quote}${hint}`;
+    }
+
+    function stepFoot(extra = '', keys = '') {
+      return `<div class="step-foot"><button class="btn btn-soft" type="button" data-back>← Back</button><span class="keys">${keys}</span>${extra}</div>`;
+    }
+
+    function optionButton(o, index, selected) {
+      const icon = o.icon ? `<span class="ico" aria-hidden="true">${o.icon}</span>` : '';
+      const sub = o.sub ? `<small>${esc(o.sub)}</small>` : '';
+      return `<button class="opt${selected ? ' sel' : ''}" type="button" data-id="${esc(o.id)}" data-key="${index + 1}" aria-pressed="${selected}">${icon}<span><b>${esc(o.label)}</b>${sub}</span>${tickSvg}</button>`;
+    }
+
+    function wireFoot(screen) {
+      screen.querySelector('[data-back]').addEventListener('click', goBack);
+    }
+
+    function pickSingle(step, button, screen) {
+      if (state.locked) return;
+      state.locked = true;
+      state.answers[step.id] = button.dataset.id;
+      screen.querySelectorAll('.opt').forEach(node => {
+        const on = node === button;
+        node.classList.toggle('sel', on);
+        node.setAttribute('aria-pressed', on);
+      });
+      screen.querySelector('.opts, .versus').classList.add('dim');
+      gsap.fromTo(button.querySelector('.tick path'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.3 });
+      gsap.fromTo(button, { scale: 0.97 }, { scale: 1, duration: 0.5, ease: 'back.out(3)', clearProps: 'transform' });
+      flyFrom(button);
+      syncPanel();
+      gsap.delayedCall(0.55, () => {
+        state.locked = false;
+        advance();
+      });
+    }
+
+    function renderChoice(step) {
+      const cols = step.layout ? ` ${step.layout}` : '';
+      const value = state.answers[step.id];
+      const screen = make(`
+        <div class="screen">
+          ${stepHead(step)}
+          <div class="opts${cols}">${step.options.map((o, i) => optionButton(o, i, o.id === value)).join('')}</div>
+          ${stepFoot('', `Press <kbd>1</kbd>–<kbd>${step.options.length}</kbd> to choose`)}
+        </div>
+      `);
+      screen.querySelectorAll('.opt').forEach(button => button.addEventListener('click', () => pickSingle(step, button, screen)));
+      wireFoot(screen);
+      return screen;
+    }
+
+    function renderPair(step) {
+      const value = state.answers[step.id];
+      const [a, b] = step.options;
+      const screen = make(`
+        <div class="screen">
+          ${stepHead(step, 'This or that')}
+          <div class="versus">${optionButton(a, 0, a.id === value)}<span class="or" aria-hidden="true">OR</span>${optionButton(b, 1, b.id === value)}</div>
+          ${stepFoot('', 'Press <kbd>1</kbd> or <kbd>2</kbd> to choose')}
+        </div>
+      `);
+      screen.querySelectorAll('.opt').forEach(button => button.addEventListener('click', () => pickSingle(step, button, screen)));
+      wireFoot(screen);
+      return screen;
+    }
+
+    function renderMulti(step) {
+      const chosen = new Set(state.answers[step.id] || []);
+      const screen = make(`
+        <div class="screen">
+          ${stepHead(step)}
+          <div class="chips" role="group" aria-label="Choose up to ${step.limit}">
+            ${step.options.map(o => `<button class="chip-opt${chosen.has(o.id) ? ' sel' : ''}" type="button" data-id="${o.id}" aria-pressed="${chosen.has(o.id)}">${esc(o.label)}</button>`).join('')}
+          </div>
+          ${stepFoot(`<button class="btn btn-primary" type="button" data-next>Continue →</button>`, `<span data-count></span>`)}
+        </div>
+      `);
+      const next = screen.querySelector('[data-next]');
+      const refresh = () => {
+        next.disabled = chosen.size === 0;
+        screen.querySelector('[data-count]').textContent = `${chosen.size} of ${step.limit} chosen`;
+        screen.querySelectorAll('.chip-opt').forEach(chip => {
+          chip.disabled = !chosen.has(chip.dataset.id) && chosen.size >= step.limit;
+        });
+      };
+      screen.querySelectorAll('.chip-opt').forEach(chip => chip.addEventListener('click', () => {
+        const id = chip.dataset.id;
+        if (chosen.has(id)) chosen.delete(id); else chosen.add(id);
+        const on = chosen.has(id);
+        chip.classList.toggle('sel', on);
+        chip.setAttribute('aria-pressed', on);
+        gsap.fromTo(chip, { scale: on ? 0.88 : 1.05 }, { scale: 1, duration: 0.45, ease: 'back.out(3)', clearProps: 'transform' });
+        if (on) flyFrom(chip);
+        state.answers[step.id] = [...chosen];
+        if (!chosen.size) delete state.answers[step.id];
+        syncPanel();
+        refresh();
+      }));
+      next.addEventListener('click', advance);
+      next.dataset.primary = '';
+      wireFoot(screen);
+      refresh();
+      return screen;
+    }
+
+    /* Deck: one statement at a time, swipe or buttons */
+
+    function renderDeck(step) {
+      const screen = make(`
+        <div class="screen">
+          ${stepHead(step)}
+          <div class="deck-wrap">
+            <div class="deck" data-deck></div>
+            <div class="deck-actions">
+              <button class="btn btn-soft" type="button" data-rate="no">👎 Not me</button>
+              <button class="btn btn-soft" type="button" data-rate="some">🤏 Sometimes</button>
+              <button class="btn btn-green" type="button" data-rate="yes">👍 That’s me</button>
+            </div>
+          </div>
+          ${stepFoot('', 'Press <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd> to answer')}
+        </div>
+      `);
+      wireFoot(screen);
+      return screen;
+    }
+
+    function mountDeck(step) {
+      const screen = stage.firstElementChild;
+      const deck = screen.querySelector('[data-deck]');
+      if (!state.answers[step.id]) state.answers[step.id] = {};
+      const rated = state.answers[step.id];
+      let busy = false;
+      let dragger = null;
+
+      const remaining = () => step.items.filter(i => !rated[i.id]);
+
+      function layoutCards(animate) {
+        deck.replaceChildren();
+        if (dragger) { dragger.kill(); dragger = null; }
+        const queue = remaining().slice(0, 3);
+        const done = step.items.length - remaining().length;
+        queue.slice().reverse().forEach(item => {
+          const depth = queue.indexOf(item);
+          const card = make(`
+            <div class="deck-card${depth === 0 ? ' top' : ''}" data-item="${item.id}">
+              <span class="stamp yes">That’s me</span><span class="stamp no">Not me</span>
+              <span class="num">${done + depth + 1} of ${step.items.length}</span>
+              <span>${esc(item.text)}</span>
+            </div>
+          `);
+          if (depth !== 0) card.setAttribute('aria-hidden', 'true');
+          deck.append(card);
+          gsap.set(card, { y: depth * 10, scale: 1 - depth * 0.04, zIndex: 3 - depth });
+          if (animate) gsap.from(card, { y: (depth + 1) * 10, scale: 1 - (depth + 1) * 0.04, duration: 0.4 });
+        });
+        const top = deck.querySelector('.top');
+        if (!top) return;
+        const yes = top.querySelector('.stamp.yes');
+        const no = top.querySelector('.stamp.no');
+        dragger = Draggable.create(top, {
+          type: 'x',
+          onDrag() {
+            gsap.set(top, { rotation: this.x * 0.05 });
+            gsap.set(yes, { opacity: gsap.utils.clamp(0, 1, this.x / 90) });
+            gsap.set(no, { opacity: gsap.utils.clamp(0, 1, -this.x / 90) });
+          },
+          onDragEnd() {
+            if (Math.abs(this.x) > 90) rate(this.x > 0 ? 'yes' : 'no');
+            else {
+              gsap.to(top, { x: 0, rotation: 0, duration: 0.5, ease: 'back.out(2)' });
+              gsap.to([yes, no], { opacity: 0, duration: 0.2 });
+            }
+          }
+        })[0];
+      }
+
+      function rate(value) {
+        if (busy || state.locked) return;
+        const item = remaining()[0];
+        if (!item) return;
+        busy = true;
+        rated[item.id] = value;
+        const top = deck.querySelector('.top');
+        if (value !== 'some') flyFrom(top);
+        syncPanel();
+        writeStore(PROGRESS_KEY, { name: state.name, answers: state.answers, pos: state.pos });
+        const exit = value === 'some'
+          ? { y: 120, autoAlpha: 0, scale: 0.9 }
+          : { x: value === 'yes' ? 560 : -560, rotation: value === 'yes' ? 22 : -22, autoAlpha: 0 };
+        gsap.to(top, {
+          ...exit,
+          duration: 0.38,
+          ease: 'power2.in',
+          onComplete: () => {
+            busy = false;
+            if (remaining().length) layoutCards(true);
+            else advance();
+          }
+        });
+      }
+
+      screen.querySelectorAll('[data-rate]').forEach(button => button.addEventListener('click', () => rate(button.dataset.rate)));
+      screen.rate = rate;
+      screen.onBack = () => {
+        const ratedItems = step.items.filter(i => rated[i.id]);
+        if (!ratedItems.length || busy) return false;
+        delete rated[ratedItems[ratedItems.length - 1].id];
+        syncPanel();
+        layoutCards(false);
+        gsap.from(deck.querySelector('.top'), { x: -200, rotation: -10, autoAlpha: 0, duration: 0.45 });
+        return true;
+      };
+      layoutCards(false);
+      gsap.from(deck.querySelectorAll('.deck-card'), { y: 40, autoAlpha: 0, duration: 0.55, stagger: 0.07, delay: 0.1 });
+      gsap.from(screen.querySelectorAll('.deck-actions .btn'), { y: 14, autoAlpha: 0, duration: 0.4, stagger: 0.06, delay: 0.25, clearProps: 'transform,opacity,visibility' });
+    }
+
+    /* Rank: tap in order, items move into place */
+
+    function renderRank(step) {
+      const order = [...(state.answers[step.id] || [])];
+      const screen = make(`
+        <div class="screen">
+          ${stepHead(step)}
+          <div class="rank" data-rank>
+            ${step.options.map(o => `<button class="opt rank-item" type="button" data-id="${o.id}"><span class="ico" aria-hidden="true"></span><span><b>${esc(o.label)}</b></span></button>`).join('')}
+          </div>
+          ${stepFoot('<button class="btn btn-primary" type="button" data-next>Continue →</button>')}
+        </div>
+      `);
+      const box = screen.querySelector('[data-rank]');
+      const next = screen.querySelector('[data-next]');
+      const items = [...box.children];
+
+      function paint() {
+        const byId = id => items.find(n => n.dataset.id === id);
+        order.map(byId).forEach(node => box.append(node));
+        items.filter(n => !order.includes(n.dataset.id)).forEach(node => box.append(node));
+        items.forEach(node => {
+          const place = order.indexOf(node.dataset.id);
+          node.classList.toggle('ranked', place >= 0);
+          node.querySelector('.ico').textContent = place >= 0 ? place + 1 : '·';
+          node.setAttribute('aria-label', `${node.textContent.replace(/^[\d·]/, '').trim()}${place >= 0 ? `, ranked ${place + 1}` : ', not ranked'}`);
+        });
+        const complete = order.length === step.options.length;
+        next.disabled = !complete;
+        if (complete) state.answers[step.id] = [...order]; else delete state.answers[step.id];
+      }
+
+      items.forEach(node => node.addEventListener('click', () => {
+        const flipState = Flip.getState(items);
+        const id = node.dataset.id;
+        if (order.includes(id)) order.splice(order.indexOf(id), 1); else order.push(id);
+        // The last item left can only go in last place.
+        if (order.length === step.options.length - 1) {
+          order.push(items.find(n => !order.includes(n.dataset.id)).dataset.id);
+        }
+        paint();
+        syncPanel();
+        Flip.from(flipState, { duration: 0.5, ease: 'power3.inOut', stagger: 0.02, absolute: false, clearProps: 'transform' });
+      }));
+      next.addEventListener('click', advance);
+      next.dataset.primary = '';
+      wireFoot(screen);
+      paint();
+      return screen;
+    }
+
+    /* Insight: a pause that plays back what the answers show so far */
+
+    function renderInsight() {
+      const steps = answeredSteps();
+      const result = score(steps, state.answers);
+      const [a, b] = result.ranked;
+      const lean = state.answers.lean;
+      let leanLine = '';
+      if (lean) {
+        const position = result.ranked.indexOf(lean);
+        leanLine = position < 2
+          ? ` You came in leaning toward ${esc(facultyProfiles[lean].name)}, and so far your answers agree.`
+          : ` You came in leaning toward ${esc(facultyProfiles[lean].name)}, but that is not what stands out yet. Keep answering honestly and we will see.`;
+      }
+      const screen = make(`
+        <div class="screen moment">
+          <img class="mascot" src="${MASCOT}" alt="" />
+          <div>
+            <div class="eyebrow">Quick check-in</div>
+            <h1>${esc(hello(state.name, 'here is what I am noticing.'))}</h1>
+            <p class="say">Your answers keep pointing toward <b>${esc(trackInfo[a].theme)}</b>, with <b>${esc(trackInfo[b].theme)}</b> close behind.${leanLine}</p>
+            <p class="say">Next, I want to see how you like to work, and what you would actually put up with.</p>
+            <div class="step-foot">
+              <button class="btn btn-soft" type="button" data-back>← Back</button>
+              <button class="btn btn-primary" type="button" data-next>Keep going →</button>
+            </div>
+          </div>
+        </div>
+      `);
+      screen.querySelector('[data-next]').dataset.primary = '';
+      screen.querySelector('[data-next]').addEventListener('click', () => {
+        state.answers.insight = true;
+        advance();
+      });
+      wireFoot(screen);
+      gsap.from(screen.querySelector('.mascot'), { scale: 0.6, rotation: -8, autoAlpha: 0, duration: 0.8, delay: 0.3, ease: 'back.out(1.8)' });
+      return screen;
+    }
+
+    /* ---------- Analysing + results ---------- */
+
+    function showAnalysing() {
+      const flow = buildFlow(state.answers);
+      const result = score(flow, state.answers);
+      const [a, b] = result.ranked;
+      const count = flow.filter(s => s.type !== 'insight').length;
+      progressBox.style.display = 'none';
+      const screen = make(`
+        <div class="screen analysing">
+          <img class="mascot" src="${MASCOT}" alt="" />
+          <h1 style="margin:0 auto">${esc(hello(state.name, 'give me a second.'))}</h1>
+          <ul>
+            <li>Reading your ${count} answers…</li>
+            <li>Comparing ${esc(facultyProfiles[a].direction)} with ${esc(facultyProfiles[b].direction)}…</li>
+            <li>Writing your plan…</li>
+          </ul>
+        </div>
+      `);
+      swapTo(screen, 1, () => {
+        gsap.timeline({ onComplete: () => showResults(true) })
+          .from(screen.querySelectorAll('li'), { autoAlpha: 0, y: 10, duration: 0.35, stagger: 0.55 }, 0.3)
+          .to({}, { duration: 0.5 });
+      });
+    }
+
+    function buildResult() {
+      const a = state.answers;
+      const flow = buildFlow(a);
+      const result = score(flow, a);
+      const winner = result.ranked[0];
+      const second = result.ranked[1];
+      const margin = result.fit[winner] - result.fit[second];
+      const subId = a['deep:' + winner];
+      const sub = trackInfo[winner].subs.find(s => s.id === subId) || null;
+      const secondSub = trackInfo[second].subs.find(s => s.id === a['deep:' + second]) || trackInfo[second].subs[0];
+      const goal = a.goal || savedGoal() || DEFAULT_GOAL;
+
+      const strengths = a.strengths || [];
+      const needs = sub ? sub.needs : [...new Set(trackInfo[winner].subs.flatMap(s => s.needs))].slice(0, 4);
+      const have = needs.filter(n => strengths.includes(n));
+      const build = needs.filter(n => !strengths.includes(n));
+
+      // The answers that added most to the winning path, one per question.
+      const seen = new Set();
+      const reasons = result.contributions
+        .filter(c => c.track === winner && c.value > 0 && c.why)
+        .sort((x, y) => y.value - x.value)
+        .filter(c => {
+          const key = c.id.startsWith('d_') ? 'deck' : c.id;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        })
+        .slice(0, 4)
+        .map(c => c.why);
+
+      const checks = [];
+      const hardAnswer = a['hard:' + winner];
+      if (hardAnswer === 'no') checks.push(trackInfo[winner].hardWhy);
+      if (hardAnswer === 'learn') checks.push(`You said you could learn to live with this: “${trackInfo[winner].hard}” Test that early with something small, before you commit to it.`);
+      if (a.math === 'avoid' && (winner === 'tech' || (sub && sub.mathHeavy))) {
+        checks.push(`You said you avoid math, and ${sub ? sub.name : facultyProfiles[winner].name} relies on it. That can be fixed, but plan to work on it now rather than in your first semester.`);
+      }
+      if (sub && sub.long && a.study === 'short') {
+        checks.push(`${sub.long} You told me you want to study for as short a time as possible, so compare it with another area of ${facultyProfiles[winner].name} before deciding.`);
+      } else if (sub && sub.long && a.study !== 'long') {
+        checks.push(`${sub.long} Make sure that length works for you.`);
+      }
+      if (a.study === 'short' && !(sub && sub.long)) {
+        checks.push('You want a short route, so look at courses, training programmes and entry-level roles as well as full degrees.');
+      }
+
+      // Confidence comes from the answers before the follow-up questions, because
+      // those follow-ups deliberately push the leading paths further apart.
+      const early = score(flow.filter(s => !s.adaptive), a);
+      const [earlyFirst, earlySecond] = early.ranked;
+      const earlyTop = early.fit[earlyFirst];
+      const earlyMargin = earlyTop - early.fit[earlySecond];
+      const openField = earlyTop < 70;
+      const confidence = openField ? 'Nothing pulled strongly yet' : earlyMargin >= 20 ? 'Clear match' : earlyMargin >= 10 ? 'Strong lean' : 'Close call';
+      if (confidence === 'Close call') {
+        checks.push(`Your early answers had ${facultyProfiles[earlyFirst].name} and ${facultyProfiles[earlySecond].name} very close, and the follow-up questions tipped it. Try both before you decide.`);
+      } else if (margin < 5) {
+        checks.push(`${facultyProfiles[winner].name} and ${facultyProfiles[second].name} came out very close, so try both before you decide.`);
+      }
+
+      let leanNote = null;
+      if (a.lean) {
+        leanNote = a.lean === winner
+          ? { same: true, text: `You came in leaning toward ${facultyProfiles[a.lean].name}, and your answers back that up. That is a good reason to trust your instinct and start testing it for real.` }
+          : { same: false, text: `You came in leaning toward ${facultyProfiles[a.lean].name}, which scored ${Math.round(result.fit[a.lean])}%. Your answers point more strongly to ${facultyProfiles[winner].name}. You do not have to switch, but it is worth asking whether you chose your first idea because you like the work, or because of something else.` };
+      }
+
+      const blurb = openField
+        ? `Your answers did not pull hard in one direction, which is common and useful to know. ${facultyProfiles[winner].name} came out on top, so treat it as the first thing to try rather than a decision.`
+        : `Your answers point most consistently toward ${trackInfo[winner].theme}. ${sub ? sub.desc : facultyProfiles[winner].summary}`;
+
+      return { flow, fit: result.fit, ranked: result.ranked, winner, second, secondSub, margin, sub, goal, have, build, reasons, checks, leanNote, confidence, blurb };
+    }
+
+    function planSteps(r) {
+      const a = state.answers;
+      const steps = [];
+      const firstTry = r.sub
+        ? r.sub.tryThis
+        : `Look at these areas, and spend an hour on whichever sounds least boring: ${trackInfo[r.winner].subs.map(s => s.name).join(', ')}.`;
+      steps.push({ when: 'Today', title: 'Try it for real', text: firstTry });
+
+      if (a.certainty === 'none') {
+        steps.push({ when: 'This week', title: `Test your second option too`, text: `You told me you have no idea yet, so compare two paths. For ${facultyProfiles[r.second].name}: ${r.secondSub.tryThis}` });
+      } else if (a.certainty === 'sure') {
+        steps.push({ when: 'This week', title: 'Check the entry requirements', text: `You are fairly sure, so make it concrete. Find the entry requirements and deadlines for two ${facultyProfiles[r.winner].name} programmes.` });
+      } else {
+        steps.push({ when: 'This week', title: 'Talk to someone doing it', text: `Find one person working or studying in ${r.sub ? r.sub.name : facultyProfiles[r.winner].name}, and ask them what the worst part of it is.` });
+      }
+
+      const goalSteps = {
+        'Explore my options': ['Save what looks good', 'Open Opportunities on your dashboard, and save two that match this direction.'],
+        'Learn a new skill': ['Start one free course', `Open Free courses on your dashboard, and start one on ${(r.sub ? r.sub.skills[0] : facultyProfiles[r.winner].skills[0]).toLowerCase()}.`],
+        'Prepare for university': ['Make a shortlist', 'Compare three programmes on entry requirements, cost and what you actually study each year.'],
+        'Find an internship': ['Draft your first CV', 'Add your school projects and strengths, then check Jobs & internships on your dashboard.'],
+        'Find a part-time job': ['Look for a first role', 'Open Jobs & internships on your dashboard, and apply for one role that builds a skill on this list.'],
+        'Meet a mentor': ['Send one message', `Write to one person in this field. Say you are in grade 12, and ask for 15 minutes of their time. The Find your people page on your dashboard is a good place to start.`]
+      };
+      const [title, text] = goalSteps[r.goal] || goalSteps[DEFAULT_GOAL];
+      steps.push({ when: 'By next week', title, text });
+      return steps;
+    }
+
+    function showResults(celebrate) {
+      const a = state.answers;
+      const r = buildResult();
+      const profile = facultyProfiles[r.winner];
+      const name = state.name;
+
+      if (celebrate) {
+        writeStore('futureMatch', {
+          name, faculty: r.winner, sub: r.sub ? r.sub.id : null,
+          fit: Object.fromEntries(TRACKS.map(t => [t, Math.round(r.fit[t])])),
+          answers: a, savedAt: Date.now()
+        });
+        clearStore(PROGRESS_KEY);
+        const existing = readStore('studentProfile') || {};
+        const merged = { ...existing };
+        if (!merged.name && name) merged.name = name;
+        if ((!merged.goal || merged.goal === DEFAULT_GOAL) && a.goal) merged.goal = a.goal;
+        if (merged.name || merged.goal) writeStore('studentProfile', merged);
+      }
+
+      layout.classList.remove('with-side');
+      progressBox.style.display = 'none';
+
+      const reasons = r.reasons.length ? r.reasons : [profile.summary];
+      const where = a.where || 'open';
+      const skills = r.sub ? r.sub.skills : profile.skills;
+
+      const kosovoBlock = `
+        <div class="sub-head">Places to start in Kosovo</div>
+        <div class="tag-row">${profile.colleges.map(c => `<span class="tag">${esc(c)}</span>`).join('')}</div>`;
+      const abroadBlock = `
+        <div class="sub-head">If you study abroad</div>
+        <ul class="list">
+          <li><span aria-hidden="true">🌐</span><span>Look for programmes in ${esc(r.sub ? r.sub.name : profile.name)} in two countries you could actually afford to live in.</span></li>
+          <li><span aria-hidden="true">🗣️</span><span>Check the language test each programme asks for, and when you would need to sit it.</span></li>
+          <li><span aria-hidden="true">📅</span><span>Note scholarship deadlines, as they are often months ahead of admission deadlines.</span></li>
+        </ul>`;
+
+      const screen = make(`
+        <div class="results">
+          <section class="res-hero" data-hero>
+            <div>
+              <div class="eyebrow">${esc(r.confidence)}</div>
+              <p class="for">${name ? `${esc(name)}, your strongest path is` : 'Your strongest path is'}</p>
+              <h1>${esc(profile.name)}</h1>
+              ${r.sub ? `<div class="sub-pill"><span aria-hidden="true">${r.sub.icon}</span>${esc(r.sub.name)}</div>` : ''}
+              <p class="blurb">${esc(r.blurb)}</p>
+            </div>
+            <div class="gauge">
+              <img class="mascot" src="${MASCOT}" alt="" />
+              <strong data-fit>0%</strong>
+              <span>match with your answers</span>
+            </div>
+          </section>
+
+          <div class="res-grid">
+            <section class="card res-card wide reveal">
+              <h2>Your path map</h2>
+              <p>How well each direction matched your answers. A high score for one does not rule out the others.</p>
+              <div class="map">
+                <svg class="radar" id="resultRadar" viewBox="0 0 260 260" role="img" aria-label="Shape of your match across the six directions; the values are listed next to it"></svg>
+                <div>
+                  ${r.ranked.map(t => `
+                    <div class="bar-row${t === r.winner ? ' win' : ''}" title="${esc(facultyProfiles[t].name)}: ${Math.round(r.fit[t])}% match">
+                      <span>${trackInfo[t].icon} ${esc(facultyProfiles[t].name)}</span>
+                      <span class="bar-track"><span class="bar-fill" data-fill="${Math.round(r.fit[t])}"></span></span>
+                      <span>${Math.round(r.fit[t])}%</span>
+                    </div>`).join('')}
+                </div>
+              </div>
+            </section>
+
+            <section class="card res-card reveal">
+              <h2>Why this fits you</h2>
+              <ul class="list">${reasons.map(text => `<li><span aria-hidden="true">✓</span><span>${esc(text)}</span></li>`).join('')}</ul>
+              ${r.leanNote ? `<div class="sub-head">${r.leanNote.same ? 'Your first instinct' : 'A surprise'}</div><p style="margin-top:8px; color:var(--muted); line-height:1.55; font-size:0.93rem">${esc(r.leanNote.text)}</p>` : ''}
+            </section>
+
+            <section class="card res-card reveal">
+              <h2>What you have, and what to build</h2>
+              ${r.have.length ? `<div class="sub-head">Already on your side</div><div class="tag-row">${r.have.map(n => `<span class="tag">✓ ${esc(strengthNames[n])}</span>`).join('')}</div>` : ''}
+              ${r.build.length ? `<div class="sub-head">Worth growing</div><div class="tag-row">${r.build.map(n => `<span class="tag">${esc(strengthNames[n])}</span>`).join('')}</div>` : ''}
+              <div class="sub-head">Skills to learn</div>
+              <div class="tag-row">${skills.map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>
+            </section>
+
+            ${r.checks.length ? `
+            <section class="card res-card reveal">
+              <h2>Things to think about</h2>
+              <ul class="list">${r.checks.map(text => `<li><span aria-hidden="true">⚠️</span><span>${esc(text)}</span></li>`).join('')}</ul>
+            </section>` : ''}
+
+            <section class="card res-card reveal${r.checks.length ? '' : ' wide'}">
+              <h2>Where to look</h2>
+              ${where === 'abroad' ? abroadBlock : where === 'kosovo' ? kosovoBlock : kosovoBlock + abroadBlock}
+              <p class="fine" style="margin-top:12px">Programmes and entry requirements change, so confirm the details with each school.</p>
+            </section>
+
+            <section class="card res-card wide reveal">
+              <h2>${name ? `${esc(name)}'s` : 'Your'} next 7 days</h2>
+              <div class="plan">
+                ${planSteps(r).map(s => `<div class="plan-step"><small>${esc(s.when)}</small><b>${esc(s.title)}</b><p>${esc(s.text)}</p></div>`).join('')}
+              </div>
+            </section>
+
+            <section class="card res-card wide reveal">
+              <h2>Your second option: ${esc(facultyProfiles[r.second].name)}</h2>
+              <p>This came out at ${Math.round(r.fit[r.second])}%. Your answers also showed an interest in ${esc(trackInfo[r.second].theme)}, so it is worth keeping open.${a.certainty === 'none' ? '' : ` A good way to test it: ${esc(r.secondSub.tryThis)}`}</p>
+            </section>
+          </div>
+
+          <div class="actions reveal">
+            <a class="btn btn-primary" href="index.html">Back to my dashboard →</a>
+            <button class="btn btn-soft" type="button" data-retake>Retake the quiz</button>
+            <p class="fine" style="flex:1 1 260px">This is a starting point based on what you told me today, not a verdict on what you can do. Your result is saved on this device and appears in your profile.</p>
+          </div>
+        </div>
+      `);
+
+      screen.querySelector('[data-retake]').addEventListener('click', () => {
+        state.answers = {};
+        state.pos = 0;
+        clearStore(PROGRESS_KEY);
+        showIntro();
+      });
+
+      stage.classList.add('bare');
+
+      swapTo(screen, 1, () => {
+        const radar = createRadar(screen.querySelector('#resultRadar'), zeros);
+        const fitLabel = screen.querySelector('[data-fit]');
+        const counter = { value: 0 };
+        const target = Math.round(r.fit[r.winner]);
+
+        gsap.timeline()
+          .from(screen.querySelector('[data-hero]'), { y: 30, autoAlpha: 0, scale: 0.98, duration: 0.7, clearProps: 'transform,opacity,visibility' }, 0)
+          .from(screen.querySelector('.gauge .mascot'), { scale: 0.5, rotation: -14, duration: 0.9, ease: 'back.out(2)' }, 0.2)
+          .to(counter, { value: target, duration: 1.2, ease: 'power2.out', onUpdate: () => { fitLabel.textContent = Math.round(counter.value) + '%'; } }, 0.35)
+          .add(() => { if (celebrate && !calm) burst(screen.querySelector('[data-hero]')); }, 0.6);
+
+        const bars = screen.querySelectorAll('.bar-fill');
+        gsap.set(bars, { scaleX: 0 });
+        ScrollTrigger.create({
+          trigger: screen.querySelector('#resultRadar'),
+          start: 'top 90%',
+          once: true,
+          onEnter: () => {
+            radar.set(r.fit, 1.4);
+            bars.forEach((bar, i) => gsap.to(bar, { scaleX: Number(bar.dataset.fill) / 100, duration: 0.9, delay: i * 0.07 }));
+          }
+        });
+
+        gsap.set('.reveal', { y: 26, autoAlpha: 0 });
+        ScrollTrigger.batch('.reveal', {
+          start: 'top 92%',
+          once: true,
+          onEnter: batch => gsap.to(batch, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.09 })
+        });
+        ScrollTrigger.refresh();
+      });
+    }
+
+    function burst(hero) {
+      const box = hero.getBoundingClientRect();
+      const colors = ['#FFC85B', '#90CAF9', '#379956', '#ffffff'];
+      for (let i = 0; i < 34; i++) {
+        const bit = document.createElement('i');
+        bit.className = 'confetti';
+        bit.style.background = colors[i % colors.length];
+        bit.setAttribute('aria-hidden', 'true');
+        hero.append(bit);
+        gsap.set(bit, { x: box.width - 130, y: box.height * 0.42 });
+        gsap.to(bit, {
+          physics2D: { velocity: gsap.utils.random(240, 640), angle: gsap.utils.random(190, 350), gravity: 620 },
+          rotation: gsap.utils.random(-540, 540),
+          duration: gsap.utils.random(1.3, 2),
+          ease: 'none',
+          onComplete: () => bit.remove()
+        });
+        gsap.to(bit, { opacity: 0, duration: 0.5, delay: 1.1 });
+      }
+    }
+
+    /* ---------- Keyboard ---------- */
+
+    document.addEventListener('keydown', event => {
+      if (event.target.matches('input') || event.metaKey || event.ctrlKey || event.altKey) return;
+      const screen = stage.firstElementChild;
+      if (!screen) return;
+      if (screen.rate) {
+        const value = { ArrowLeft: 'no', ArrowDown: 'some', ArrowRight: 'yes' }[event.key];
+        if (value) {
+          event.preventDefault();
+          screen.rate(value);
+          return;
+        }
+      }
+      if (/^[1-9]$/.test(event.key)) {
+        const option = screen.querySelector(`.opts [data-key="${event.key}"], .versus [data-key="${event.key}"]`);
+        if (option) option.click();
+      }
+      if (event.key === 'Enter' && !event.target.matches('button, a')) {
+        const primary = screen.querySelector('[data-primary]');
+        if (primary && !primary.disabled) primary.click();
+      }
+    });
+
+    /* ---------- Ambient + start ---------- */
+
+    if (!calm) {
+      gsap.utils.toArray('.sky i').forEach((blob, i) => {
+        gsap.to(blob, {
+          x: gsap.utils.random(-60, 60),
+          y: gsap.utils.random(-70, 70),
+          scale: gsap.utils.random(0.9, 1.15),
+          duration: 9 + i * 2.5,
+          ease: 'sine.inOut',
+          repeat: -1,
+          yoyo: true
+        });
+      });
+    }
+
+    showIntro();
+  </script>
+</body>
+</html>

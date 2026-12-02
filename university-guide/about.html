@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About us | NextStep University Guide</title>
+  <meta name="description" content="Why the NextStep University Guide exists, who it is for and where its information comes from.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="page-shell">
+    <div class="app-layout">
+
+      <!-- ===== Sidebar with the main navigation (same on every page) ===== -->
+      <header class="sidebar">
+        <div class="sidebar-header">
+          <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">🌱</span><span class="brand-word">next<span>step</span></span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><span aria-hidden="true">☰</span> Menu</button>
+        </div>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <p class="nav-label">University guide</p>
+          <ul class="nav-list">
+            <li><a href="index.html"><span class="emoji" aria-hidden="true">🏡</span>Guide home</a></li>
+            <li><a href="universities.html"><span class="emoji" aria-hidden="true">🎓</span>Universities</a></li>
+            <li><a href="about.html" aria-current="page"><span class="emoji" aria-hidden="true">🌷</span>About us</a></li>
+            <li><a href="contact.html"><span class="emoji" aria-hidden="true">✉️</span>Contact</a></li>
+          </ul>
+          <p class="nav-label">NextStep</p>
+          <ul class="nav-list">
+            <li><a href="../index.html"><span class="emoji" aria-hidden="true">🧭</span>My dashboard</a></li>
+            <li><a href="../quiz.html"><span class="emoji" aria-hidden="true">🧠</span>Personalized quiz</a></li>
+          </ul>
+        </nav>
+        <div class="side-bottom">
+          <p class="mini-title">14 universities, 7 cities 🌿</p>
+          <p>Every university links to its official website. Check fees and deadlines there.</p>
+        </div>
+      </header>
+
+      <div class="main-panel">
+        <main id="main" class="page-intro">
+          <h1>About us</h1>
+          <p class="lead">The University Guide is part of NextStep, a free space that helps Grade 12 students plan what comes after school.</p>
+
+          <div class="about-grid">
+            <div class="card">
+              <section aria-labelledby="why-title">
+                <h2 id="why-title">Why we made it</h2>
+                <p>Choosing a university is a big decision, and the information is spread over many websites. We put the basics of 14 universities in one place so you can compare them side by side and know what to ask next.</p>
+              </section>
+
+              <section class="section" aria-labelledby="who-title">
+                <h2 id="who-title">Who it is for</h2>
+                <p>Grade 12 students in Kosovo who are thinking about university, and the parents and teachers who help them decide.</p>
+              </section>
+
+              <section class="section" aria-labelledby="sources-title">
+                <h2 id="sources-title">Where the information comes from</h2>
+                <p>We only use facts we could check, and every university page lists its sources.</p>
+                <ul class="source-list">
+                  <li>The official website of each university</li>
+                  <li>Wikipedia articles in English and Albanian</li>
+                  <li>Reports from the <a href="https://akreditimi.rks-gov.net/" target="_blank" rel="noopener">Kosovo Accreditation Agency</a></li>
+                  <li>Photos from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (free licences) or from the university's own website, credited under each photo</li>
+                </ul>
+                <p>Fees, deadlines and admission requirements change every year, so we show them as clearly marked "not confirmed yet" boxes instead of guessing.</p>
+              </section>
+            </div>
+
+            <figure class="mascot-card">
+              <img src="../finalblob.gif" alt="The NextStep mascot, a smiling colourful blob with headphones sitting between stacks of books" width="190" height="190" loading="lazy">
+            </figure>
+          </div>
+
+          <section class="section cta-band" aria-labelledby="quiz-title">
+            <div>
+              <h2 id="quiz-title">Not sure what to study yet?</h2>
+              <p>The NextStep quiz suggests directions based on what you enjoy.</p>
+            </div>
+            <a class="btn" href="../quiz.html">Take the quiz</a>
+          </section>
+        </main>
+
+        <!-- ===== Footer (same on every page) ===== -->
+        <footer class="footer">
+          <ul class="footer-links">
+            <li><a href="index.html">Guide home</a></li>
+            <li><a href="universities.html">Universities</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="../index.html">NextStep dashboard</a></li>
+          </ul>
+          <p>NextStep University Guide, a student web development project. Facts come from official websites and Wikipedia; always confirm fees and deadlines with the university.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" type="button" hidden>&uarr; Back to top</button>
+
+  <!-- Scroll guide: the diamond follows your scroll (desktop only, animated in js/animations.js) -->
+  <svg class="scroll-guide" viewBox="0 0 44 560" preserveAspectRatio="none" aria-hidden="true">
+    <path id="scrollGuidePath" class="scroll-guide-path" d="M22 36 C39 82, 5 118, 22 162 S39 244, 22 280 S5 364, 22 402 S39 474, 22 524" />
+    <path class="scroll-guide-home" d="M10 17 22 7 34 17 31.5 20 29 18v12H15V18l-2.5 2z M20 30v-7h4v7z" />
+    <path class="scroll-guide-college" d="m6 542 16-9 16 9-16 9z M13 546v8c5 4 13 4 18 0v-8l-9 5z M37 543v10h2v-11z" />
+    <g id="scrollGuideDiamond">
+      <path class="scroll-guide-diamond" d="M0 -10 L10 0 L0 10 L-10 0 Z" />
+    </g>
+  </svg>
+
+  <script src="../gsap-public/minified/gsap.min.js"></script>
+  <script src="../gsap-public/minified/ScrollTrigger.min.js"></script>
+  <script src="../gsap-public/minified/MotionPathPlugin.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

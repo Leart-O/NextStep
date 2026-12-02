@@ -1,0 +1,2492 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextStep | Grade 12 Guidance</title>
+  <link rel="icon" href="university-guide/images/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --main: #90CAF9;
+      --primary: #234C63;
+      --green: #379956;
+      --yellow: #FFC85B;
+      --white: #ffffff;
+      --ink: #1F2A37;
+      --muted: #4F6172;
+      --line: #dfeaf3;
+      --shadow: 0 18px 40px rgba(35, 76, 99, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    /* Heading for screen readers only (keeps the heading order h1 > h2 > h3) */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, var(--main) 0%, #cfe8ff 22%, #edf8ff 100%);
+      color: var(--ink);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .page-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 18px 12px 52px 0;
+    }
+
+    .app-layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      margin-left: 0;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      width: 250px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 0 28px 28px 0;
+      padding: 22px 16px 18px;
+      box-shadow: var(--shadow);
+      margin-left: 0;
+      left: 0;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      font-size: 1.9rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      text-transform: lowercase;
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--yellow), #ffe29a);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      box-shadow: 0 12px 18px rgba(255, 200, 91, 0.35);
+    }
+
+    .brand span span {
+      color: var(--green);
+    }
+
+    .nav-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--primary);
+      opacity: 0.7;
+      margin: 18px 8px 10px;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nav button {
+      width: 100%;
+      border: 1px solid transparent;
+      background: rgba(35, 76, 99, 0.04);
+      color: var(--primary);
+      border-radius: 14px;
+      padding: 12px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .nav button.active {
+      background: linear-gradient(135deg, rgba(35, 76, 99, 0.1), rgba(55, 153, 86, 0.08));
+      border-color: rgba(55, 153, 86, 0.18);
+    }
+
+    .nav button:hover {
+      background: rgba(35, 76, 99, 0.08);
+      transform: translateX(2px);
+    }
+
+    .emoji {
+      width: 22px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .nav-text {
+      font-size: 0.86rem;
+      line-height: 1.2;
+    }
+
+    .side-bottom {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(35, 76, 99, 0.08);
+    }
+
+    .mini-title {
+      font-size: 0.93rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .side-bottom p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .tiny-progress {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(35, 76, 99, 0.08);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .tiny-progress span {
+      display: block;
+      height: 100%;
+      width: 33%;
+      background: linear-gradient(90deg, var(--green), var(--yellow));
+      border-radius: inherit;
+    }
+
+    .side-bottom small {
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .main-panel {
+      min-width: 0;
+    }
+
+    .page-panel {
+      display: none;
+    }
+
+    .page-panel.active {
+      display: block;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 17px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 17px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-icon {
+      height: 31px;
+      width: 31px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+
+    .stat strong {
+      font-size: 25px;
+      display: block;
+      margin-top: 7px;
+      letter-spacing: -0.7px;
+      color: var(--primary);
+    }
+
+    .stat small {
+      color: #8a95a5;
+      font-size: 10px;
+    }
+
+    .cards-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cards-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    .profile-grid .card > h3 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .feature {
+      padding: 19px;
+      border-radius: 19px;
+      min-height: 158px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .feature h3 {
+      font-size: 15px;
+      margin: 11px 0 5px;
+      color: var(--primary);
+    }
+
+    .feature p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 15px;
+      max-width: 270px;
+      line-height: 1.5;
+    }
+
+    .feature .feature-icon {
+      height: 39px;
+      width: 39px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.75);
+      font-size: 20px;
+      border: 1px solid rgba(35, 76, 99, 0.08);
+    }
+
+    .feature .arrow {
+      position: absolute;
+      right: 17px;
+      bottom: 17px;
+      background: rgba(255,255,255,0.7);
+      height: 29px;
+      width: 29px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .bg-lav { background: rgba(238, 233, 255, 0.9); }
+    .bg-mint { background: rgba(223, 245, 233, 0.9); }
+    .bg-peach { background: rgba(255, 232, 217, 0.9); }
+    .bg-yellow { background: rgba(255, 242, 199, 0.9); }
+    .bg-blue { background: rgba(226, 240, 255, 0.9); }
+    .bg-pink { background: rgba(255, 230, 239, 0.9); }
+
+    .panel {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 19px;
+      padding: 19px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      font-size: 15px;
+      margin: 0 0 5px;
+      color: var(--primary);
+    }
+
+    .panel p.sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 15px;
+    }
+
+    .task {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(35, 76, 99, 0.08);
+      color: var(--ink);
+    }
+
+    .task:last-child {
+      border-bottom: 0;
+    }
+
+    .task input {
+      accent-color: var(--primary);
+      margin-top: 4px;
+      width: 15px;
+      height: 15px;
+    }
+
+    .task b {
+      font-size: 12px;
+      display: block;
+      color: var(--primary);
+    }
+
+    .task small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .task.done b {
+      text-decoration: line-through;
+      color: #9ca4b0;
+    }
+
+    .pill {
+      font-size: 10px;
+      font-weight: 800;
+      border-radius: 7px;
+      padding: 4px 7px;
+      background: #f1efff;
+      color: #7668ca;
+      white-space: nowrap;
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(35, 76, 99, 0.08);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 27px;
+      letter-spacing: -1px;
+      margin: 6px 0;
+      color: var(--primary);
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 700px;
+      margin: 0 0 22px;
+      line-height: 1.6;
+    }
+
+    .text-link {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: linear-gradient(120deg, rgba(238, 233, 255, 0.9), rgba(223, 245, 233, 0.9));
+      padding: 24px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      box-shadow: var(--shadow);
+    }
+
+    .profile-face {
+      height: 67px;
+      width: 67px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.7);
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+    }
+
+    .profile-hero h2 {
+      margin: 0;
+      font-size: 21px;
+      color: var(--primary);
+    }
+
+    .profile-hero p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: rgba(35, 76, 99, 0.08);
+      border-radius: 9px;
+      overflow: hidden;
+      margin-top: 13px;
+    }
+
+    .progress-track span {
+      height: 100%;
+      display: block;
+      background: linear-gradient(90deg, var(--primary), var(--green));
+      border-radius: 9px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .step-card {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 16px;
+      padding: 17px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-no {
+      height: 30px;
+      width: 30px;
+      border-radius: 10px;
+      background: rgba(117, 100, 216, 0.12);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-card h3 {
+      font-size: 13px;
+      margin: 12px 0 5px;
+      color: var(--primary);
+    }
+
+    .step-card p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      font-size: 10px;
+      color: #a0a7b4;
+      text-align: center;
+    }
+
+    .topbar {
+      display: none;
+    }
+
+    .hero {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      background: linear-gradient(135deg, rgba(144,202,249,0.65), rgba(255,255,255,0.7));
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 32px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(10px);
+    }
+
+    .hero::before {
+      width: 260px;
+      height: 260px;
+      background: rgba(255, 200, 91, 0.18);
+      top: -70px;
+      right: 40px;
+    }
+
+    .hero::after {
+      width: 220px;
+      height: 220px;
+      background: rgba(55, 153, 86, 0.12);
+      bottom: -60px;
+      left: 40%;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(35, 76, 99, 0.08);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 4vw, 4.2rem);
+      line-height: 1.03;
+      letter-spacing: -0.06em;
+      margin: 0 0 18px;
+      color: var(--primary);
+      max-width: 660px;
+    }
+
+    h1 .highlight {
+      color: var(--green);
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0 0 26px;
+      max-width: 600px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px rgba(35, 76, 99, 0.12);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #2f6d8d);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.7);
+      color: var(--primary);
+      border: 1px solid rgba(35, 76, 99, 0.12);
+    }
+
+    .mini-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mini-stat {
+      background: rgba(255,255,255,0.66);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 16px;
+      padding: 12px 18px;
+      min-width: 120px;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .mini-stat span {
+      color: var(--muted);
+      font-size: 0.7rem;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      z-index: 1;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 2px dashed rgba(35, 76, 99, 0.12);
+      animation: spin 18s linear infinite;
+    }
+
+    .planet {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--yellow), #ffe388);
+      box-shadow: 0 16px 25px rgba(255, 200, 91, 0.45);
+      top: 48px;
+      right: 46px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .student-card {
+      position: relative;
+      z-index: 1;
+      width: 240px;
+      height: 240px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(219,238,255,0.9));
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      animation: bob 4s ease-in-out infinite;
+    }
+
+    .blob-man {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      filter: drop-shadow(0 18px 18px rgba(35, 76, 99, 0.16));
+      display: block;
+      object-fit: contain;
+    }
+
+    .blob-head {
+      position: absolute;
+      left: 52px;
+      top: 15px;
+      width: 74px;
+      height: 74px;
+      background: linear-gradient(180deg, #f8d5a8, #efc28a);
+      border-radius: 48% 52% 50% 50% / 56% 44% 56% 44%;
+      z-index: 2;
+      box-shadow: inset -8px -10px 0 rgba(160, 99, 49, 0.08);
+    }
+
+    .blob-head .eye {
+      position: absolute;
+      top: 30px;
+      width: 8px;
+      height: 8px;
+      background: #2a4155;
+      border-radius: 50%;
+    }
+
+    .blob-head .eye.left { left: 18px; }
+    .blob-head .eye.right { right: 18px; }
+
+    .blob-head .smile {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 18px;
+      height: 10px;
+      border-bottom: 4px solid rgba(71, 54, 37, 0.72);
+      border-radius: 0 0 22px 22px;
+    }
+
+    .blob-body {
+      position: absolute;
+      left: 35px;
+      top: 70px;
+      width: 110px;
+      height: 88px;
+      background: linear-gradient(180deg, #4ec3b4, #2c8aa4);
+      border-radius: 42% 58% 46% 54% / 36% 38% 62% 64%;
+      z-index: 1;
+    }
+
+    .blob-body::before,
+    .blob-body::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 52px;
+      background: linear-gradient(180deg, #f8d5a8, #efc28a);
+      border-radius: 18px;
+      top: 18px;
+    }
+
+    .blob-body::before { left: 18px; }
+    .blob-body::after { right: 18px; }
+
+    .blob-arm {
+      position: absolute;
+      top: 90px;
+      width: 24px;
+      height: 70px;
+      background: linear-gradient(180deg, #f8d5a8, #efc28a);
+      border-radius: 18px;
+      z-index: 0;
+    }
+
+    .blob-arm.left { left: 18px; transform: rotate(22deg); }
+    .blob-arm.right { right: 18px; transform: rotate(-22deg); }
+
+    .blob-leg {
+      position: absolute;
+      bottom: 10px;
+      width: 24px;
+      height: 52px;
+      background: linear-gradient(180deg, #5b50d9, #3d3fa6);
+      border-radius: 18px;
+    }
+
+    .blob-leg.left { left: 64px; }
+    .blob-leg.right { right: 64px; }
+
+    .student-emoji {
+      font-size: 8rem;
+      filter: drop-shadow(0 16px 14px rgba(35, 76, 99, 0.14));
+    }
+
+    .floating-tag {
+      position: absolute;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 15px;
+      padding: 10px 14px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .tag-one { top: 28px; left: 10px; }
+    .tag-two { bottom: 28px; right: 10px; }
+
+    .section {
+      margin-top: 52px;
+    }
+
+    .scroll-guide {
+      position: fixed;
+      top: 50%;
+      right: 12px;
+      z-index: 20;
+      width: 44px;
+      height: min(72vh, 560px);
+      overflow: visible;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .scroll-guide-path {
+      fill: none;
+      stroke: rgba(35, 76, 99, 0.28);
+      stroke-width: 2;
+      stroke-dasharray: 4 7;
+      stroke-linecap: round;
+    }
+
+    .scroll-guide-home {
+      fill: var(--green);
+      stroke: var(--primary);
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+    }
+
+    .scroll-guide-college {
+      fill: var(--yellow);
+      stroke: var(--primary);
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+    }
+
+    .scroll-guide-diamond {
+      fill: var(--yellow);
+      stroke: var(--primary);
+      stroke-width: 2;
+      filter: drop-shadow(0 2px 4px rgba(35, 76, 99, 0.25));
+    }
+
+    @media (max-width: 560px) {
+      .scroll-guide {
+        right: 4px;
+        width: 30px;
+        height: min(68vh, 500px);
+      }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 2vw, 2.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+      color: var(--primary);
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin: 8px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .chip-link {
+      background: rgba(35, 76, 99, 0.06);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      color: var(--primary);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .question-block {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .question-block:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .question-block h3 {
+      font-size: 1.05rem;
+      margin: 0 0 14px;
+      color: var(--primary);
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .option {
+      position: relative;
+      display: block;
+      cursor: pointer;
+    }
+
+    .option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option span {
+      display: block;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(35, 76, 99, 0.04);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      font-size: 0.84rem;
+      color: var(--primary);
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .option input:checked + span {
+      background: rgba(55, 153, 86, 0.1);
+      border-color: rgba(55, 153, 86, 0.36);
+      box-shadow: inset 0 0 0 1px rgba(55,153,86,0.24);
+    }
+
+    .result-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .saved-match {
+      background: linear-gradient(135deg, rgba(255, 200, 91, 0.15), rgba(144,202,249,0.16));
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .saved-match h3 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(35, 76, 99, 0.06);
+      color: var(--primary);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      min-height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card:nth-child(1) { background: linear-gradient(135deg, rgba(144,202,249,0.25), rgba(255,255,255,0.8)); }
+    .feature-card:nth-child(2) { background: linear-gradient(135deg, rgba(55,153,86,0.12), rgba(255,255,255,0.8)); }
+    .feature-card:nth-child(3) { background: linear-gradient(135deg, rgba(255,200,91,0.16), rgba(255,255,255,0.8)); }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 10px;
+      color: var(--primary);
+      font-size: 1.08rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+
+    .toolbar input,
+    .toolbar select {
+      flex: 1 1 200px;
+      max-width: 240px;
+      min-width: 160px;
+    }
+
+    .resource-card {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 210px;
+    }
+
+    .resource-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .resource-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      font-size: 1.5rem;
+    }
+
+    .save-btn {
+      border: 1px solid rgba(35, 76, 99, 0.12);
+      background: rgba(35, 76, 99, 0.04);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .save-btn.saved {
+      background: rgba(55, 153, 86, 0.1);
+      border-color: rgba(55, 153, 86, 0.25);
+      color: var(--green);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    .resource-card h3 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 1.08rem;
+      line-height: 1.3;
+    }
+
+    .resource-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .resource-card .btn-light {
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
+    .resource-card .save-btn:focus-visible,
+    .toolbar input:focus-visible,
+    .toolbar select:focus-visible {
+      outline: 3px solid rgba(55, 153, 86, 0.35);
+      outline-offset: 2px;
+    }
+
+    .people-note {
+      margin-top: 20px;
+    }
+
+    .people-note h3 {
+      margin: 0 0 12px;
+      color: var(--primary);
+    }
+
+    .people-note .grid-3 p {
+      margin: 0;
+      padding: 14px;
+      background: rgba(144, 202, 249, 0.14);
+      border-radius: 14px;
+      color: var(--primary);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .tool-actions {
+      margin-top: 16px;
+    }
+
+    .tool-output {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.7;
+    }
+
+    .tool-output:empty {
+      display: none;
+    }
+
+    .toolkit-note {
+      margin-top: 14px;
+    }
+
+    .profile-hero .btn {
+      flex: 0 0 auto;
+    }
+
+    .saved-resources {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .saved-resource {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.58);
+    }
+
+    .saved-resource strong {
+      color: var(--primary);
+      font-size: 0.88rem;
+    }
+
+    .saved-resource small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+    }
+
+    .saved-resource button {
+      flex: 0 0 auto;
+    }
+
+    .empty {
+      border: 1px dashed rgba(35, 76, 99, 0.18);
+      border-radius: 18px;
+      padding: 18px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.45);
+    }
+
+    .checklist {
+      display: grid;
+      gap: 12px;
+    }
+
+    .check-item {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .check-item:last-child { border-bottom: none; }
+
+    .checkmark {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: rgba(55,153,86,0.12);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .check-item strong { color: var(--primary); display: block; margin-bottom: 4px; }
+    .check-item span { color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+
+    .college-card {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .college-card .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(35,76,99,0.1), rgba(255,200,91,0.2));
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .college-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .college-card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.88rem;
+    }
+
+    .college-card a {
+      color: var(--green);
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .tool-box {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(35, 76, 99, 0.08);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .tool-box h3 {
+      color: var(--primary);
+      margin: 0 0 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.76rem;
+      color: var(--primary);
+      margin: 12px 0 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid rgba(35, 76, 99, 0.12);
+      background: rgba(255,255,255,0.9);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--ink);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(35, 76, 99, 0.3);
+      box-shadow: 0 0 0 4px rgba(35, 76, 99, 0.06);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 34px;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-18px); }
+    }
+
+    @media (max-width: 900px) {
+      .page-shell {
+        max-width: 100%;
+        padding: 16px 16px 40px;
+      }
+
+      .app-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .sidebar {
+        position: static;
+        width: 100%;
+        border-radius: 24px;
+        padding: 18px;
+      }
+
+      .sidebar-header .brand {
+        margin-bottom: 0;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid rgba(35, 76, 99, 0.12);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.8);
+        color: var(--primary);
+        font-weight: 800;
+      }
+
+      .nav-toggle:focus-visible {
+        outline: 3px solid rgba(55, 153, 86, 0.35);
+        outline-offset: 2px;
+      }
+
+      .nav-label {
+        display: none;
+      }
+
+      .nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .sidebar.nav-open .nav {
+        display: flex;
+      }
+
+      .nav button {
+        width: 100%;
+        min-height: 44px;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero > div:first-child {
+        display: contents;
+      }
+
+      .hero {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .hero > div:first-child > .eyebrow { order: 1; align-self: flex-start; }
+      .hero > div:first-child > h1 { order: 2; }
+      .hero > div:first-child > .lead { order: 3; }
+      .hero-art { order: 4; }
+      .hero > div:first-child > .cta-row { order: 5; }
+      .hero > div:first-child > .mini-stats { order: 6; }
+
+      .quiz-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .grid-2,
+      .grid-3,
+      .cards-2,
+      .cards-3,
+      .tool-grid,
+      .profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .topbar {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page-shell { padding: 12px 12px 32px; }
+      .sidebar { padding: 14px; }
+      .brand { font-size: 1.6rem; }
+      .brand-icon { width: 38px; height: 38px; }
+      .nav-toggle { padding-inline: 12px; }
+      .nav button { padding: 10px 12px; }
+      .side-bottom { display: none; }
+      .hero { padding: 22px 18px; border-radius: 24px; }
+      h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
+      .hero > div:first-child > .lead { margin-bottom: 0; }
+      .hero-art { width: 100%; min-height: 238px; margin: 8px 0 12px; }
+      .orbit { width: min(58vw, 220px); height: min(58vw, 220px); }
+      .student-card { width: min(46vw, 176px); height: min(46vw, 176px); }
+      .blob-man { width: 82%; height: 82%; }
+      .planet { width: 66px; height: 66px; top: 14px; right: 12%; }
+      .floating-tag { z-index: 2; padding: 7px 9px; font-size: 0.64rem; }
+      .tag-one { top: 0; left: 50%; transform: translateX(-50%); }
+      .tag-two { bottom: 0; right: 50%; transform: translateX(50%); }
+      .mini-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .mini-stat { min-width: 0; padding: 10px 8px; }
+      .mini-stat span { font-size: 0.64rem; }
+      .section { margin-top: 38px; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .section-title { font-size: clamp(1.5rem, 7vw, 1.8rem); line-height: 1.2; }
+      .section-sub { font-size: 0.88rem; }
+      .grid-2,
+      .grid-3,
+      .cards-2,
+      .cards-3,
+      .tool-grid,
+      .profile-grid,
+      .steps,
+      .options {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .stat { padding: 13px; }
+      .card,
+      .tool-box,
+      .feature-card { padding: 18px; }
+      .cta-row { flex-direction: column; gap: 10px; }
+      .cta-row .btn,
+      .tool-actions .btn { width: 100%; }
+      .btn { width: auto; }
+      .scroll-guide { display: none; }
+      .toolbar { display: grid; grid-template-columns: minmax(0, 1fr); }
+      .toolbar input,
+      .toolbar select { max-width: none; min-width: 0; width: 100%; }
+      .profile-hero { align-items: flex-start; flex-wrap: wrap; }
+      .profile-hero { padding: 18px; }
+      .saved-resource { align-items: flex-start; flex-wrap: wrap; }
+      .saved-resource > div { min-width: 0; overflow-wrap: anywhere; }
+      .resource-card .btn-light { width: auto; }
+      .section-head .chip-link { align-self: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="brand"><div class="brand-icon">🌱</div><span>next<span>step</span></span></div>
+          <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false"><span aria-hidden="true">☰</span><span>Menu</span></button>
+        </div>
+        <div class="nav-label">YOUR SPACE</div>
+        <nav class="nav" id="nav">
+          <button class="active" type="button" data-page="home"><span class="emoji">🏡</span><span class="nav-text">My dashboard</span></button>
+          <button type="button" data-page="roadmap"><span class="emoji">🧭</span><span class="nav-text">My roadmap</span></button>
+          <button type="button" data-page="opportunities"><span class="emoji">✨</span><span class="nav-text">Opportunities</span></button>
+          <button type="button" data-page="courses"><span class="emoji">📚</span><span class="nav-text">Free courses</span></button>
+          <button type="button" data-page="jobs"><span class="emoji">💼</span><span class="nav-text">Jobs &amp; internships</span></button>
+          <button type="button" data-page="people"><span class="emoji">🫶</span><span class="nav-text">Find your people</span></button>
+          <button type="button" data-page="tools"><span class="emoji">🧰</span><span class="nav-text">Student toolkit</span></button>
+          <button type="button" onclick="location.href='quiz.html'"><span class="emoji">🧠</span><span class="nav-text">Personalized quiz</span></button>
+          <button type="button" onclick="location.href='university-guide/index.html'"><span class="emoji">🎓</span><span class="nav-text">University Guide</span></button>
+          <button type="button" data-page="profile"><span class="emoji">🌷</span><span class="nav-text">My profile</span></button>
+        </nav>
+        <div class="side-bottom"><div class="mini-title">Your future is growing 🌿</div><p>Small steps count. Keep going!</p><div class="tiny-progress"><span id="sideProgress"></span></div><small id="sideProgressText">2 of 6 starter steps done</small></div>
+      </aside>
+
+      <div class="main-panel">
+        <main id="page-home" class="page-panel active">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Grade 12 support</div>
+          <h1>Plan your next step with <span class="highlight">confidence</span>.</h1>
+          <p class="lead">You do not need to have everything figured out. This space helps you explore directions, compare college options, discover skills and build a smarter plan before you step into university.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="quiz.html">Take my quiz →</a>
+            <a class="btn btn-secondary" href="#choose">Explore directions</a>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat"><strong>6</strong><span>key next steps</span></div>
+            <div class="mini-stat"><strong>12+</strong><span>skills to test</span></div>
+            <div class="mini-stat"><strong>4+</strong><span>college ideas</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="orbit"></div>
+          <div class="planet"></div>
+          <div class="student-card">
+            <img class="blob-man" src="finalblob.gif" alt="Student illustration" />
+          </div>
+          <div class="floating-tag tag-one">Future match ready</div>
+          <div class="floating-tag tag-two">Explore your options</div>
+        </div>
+      </section>
+
+
+      <section id="choose" class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Explore options</div>
+            <h2>What could your path look like?</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card">
+            <div class="feature-icon">💻</div>
+            <h3>Technology & engineering</h3>
+            <p>Best for students who enjoy problem solving, coding, systems thinking, experiments and practical projects.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🩺</div>
+            <h3>Health & sciences</h3>
+            <p>Great if you enjoy learning, helping people, research and understanding how the body and world work.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Business & leadership</h3>
+            <p>Strong for students who enjoy ideas, communication, finance, strategy, and building value for communities.</p>
+          </article>
+        </div>
+
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Why this matters</div>
+            <h2>Before going to college, build your basics</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="checklist">
+              <div class="check-item"><div class="checkmark">✓</div><div><strong>Know your direction</strong><span>Choose a field that matches your interests and strengths, not just what sounds impressive.</span></div></div>
+              <div class="check-item"><div class="checkmark">✓</div><div><strong>Check subjects and admission</strong><span>Look at required grades, entry exams, personal statement needs, and deadlines.</span></div></div>
+              <div class="check-item"><div class="checkmark">✓</div><div><strong>Compare costs and scholarships</strong><span>Look for tuition, living costs, grants, scholarships and payment options before deciding.</span></div></div>
+              <div class="check-item"><div class="checkmark">✓</div><div><strong>Make a simple action plan</strong><span>Apply before deadlines, keep documents ready, and talk to a counselor or mentor.</span></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="checklist">
+              <div class="check-item"><div class="checkmark">✓</div><div><strong>Build work samples</strong><span>Create a small project, portfolio, presentation, or academic writing sample to show initiative.</span></div></div>
+              <div class="check-item"><div class="checkmark">✓</div><div><strong>Practice communication</strong><span>Being clear in writing and speaking helps in applications, interviews and group work.</span></div></div>
+              <div class="check-item"><div class="checkmark">✓</div><div><strong>Explore the student life</strong><span>Campus, friends, clubs, internships, housing, and support services all affect your experience.</span></div></div>
+              <div class="check-item"><div class="checkmark">✓</div><div><strong>Keep your options open</strong><span>Some students begin in one field, then change direction later. It is okay to learn as you go.</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="colleges" class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Suggested colleges</div>
+            <h2>Good places to start exploring</h2>
+          </div>
+          <a class="btn btn-secondary" href="university-guide/universities.html">Open the University Guide →</a>
+        </div>
+
+        <div class="grid-3">
+          <article class="college-card">
+            <div class="logo">🎓</div>
+            <h3>University of Prishtina</h3>
+            <p>Popular for broader academic pathways, social sciences, technical programmes, and a strong student community.</p>
+            <a href="https://uni-pr.edu/" target="_blank" rel="noreferrer">Visit official site</a>
+          </article>
+
+          <article class="college-card">
+            <div class="logo">🏫</div>
+            <h3>AAB College</h3>
+            <p>Well-known for business, technology, and practical study routes with a focus on employability.</p>
+            <a href="https://www.aab-edu.net/" target="_blank" rel="noreferrer">Visit official site</a>
+          </article>
+
+          <article class="college-card">
+            <div class="logo">💡</div>
+            <h3>UBT</h3>
+            <p>A strong option for students interested in business, technology, innovation and professional career pathways.</p>
+            <a href="https://www.ubt-uni.net/" target="_blank" rel="noreferrer">Visit official site</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="tools" class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Student toolkit</div>
+            <h2>Helpful tools for the next few months</h2>
+          </div>
+        </div>
+
+        <div class="tool-grid">
+          <div class="tool-box">
+            <h3>Weekly plan</h3>
+            <label>School focus</label>
+            <input id="schoolFocus" placeholder="Finish biology revision" />
+            <label>Future action</label>
+            <input id="futureFocus" placeholder="Research 2 college options" />
+            <label>Personal reminder</label>
+            <input id="personalFocus" placeholder="Reward yourself after studying" />
+            <div style="margin-top: 16px;"><button class="btn btn-primary" type="button" onclick="saveChecklist()">Save my plan</button></div>
+            <div id="planOutput" style="margin-top: 14px; color: var(--muted); font-size: 0.82rem;"></div>
+          </div>
+
+          <div class="tool-box">
+            <h3>Budget snapshot</h3>
+            <label>Budget available</label>
+            <input id="budgetAvailable" type="number" value="600" />
+            <label>Tuition / essentials</label>
+            <input id="budgetNeeds" type="number" value="350" />
+            <label>Saving goal</label>
+            <input id="budgetSave" type="number" value="150" />
+            <div style="margin-top: 16px;"><button class="btn btn-primary" type="button" onclick="calculateBudget()">Calculate</button></div>
+            <div id="budgetOutput" style="margin-top: 14px; color: var(--muted); font-size: 0.82rem;"></div>
+          </div>
+        </div>
+      </section>
+        </main>
+
+        <section class="page-panel section" id="page-roadmap">
+          <div class="eyebrow">Your personal game plan</div>
+          <h1 class="section-title">The next chapter, made less overwhelming.</h1>
+          <p class="lead">A flexible roadmap for grade 12 and the months after. You can start small, skip around and make it your own.</p>
+          <div class="profile-hero">
+            <div class="profile-face">🪴</div>
+            <div style="flex:1">
+              <h2>Your starting-point roadmap</h2>
+              <p>Complete the steps that fit you. You don't need to do everything at once.</p>
+              <div class="progress-track"><span id="roadProgress" style="width:33%"></span></div>
+              <small id="roadProgressLabel" style="font-size:10px;color:#7166bd;display:block;margin-top:6px">2 of 6 steps completed</small>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step-card"><div class="step-no">01</div><h3>Get to know yourself</h3><p>List 3 things you enjoy, 3 things you're good at and what matters to you in a future job.</p></div>
+            <div class="step-card"><div class="step-no">02</div><h3>Explore your options</h3><p>Compare university, vocational training, work, a gap year or a mix of these paths.</p></div>
+            <div class="step-card"><div class="step-no">03</div><h3>Build one useful skill</h3><p>Try a free course in English, digital skills, design, coding or communication.</p></div>
+            <div class="step-card"><div class="step-no">04</div><h3>Make a simple CV</h3><p>Include school projects, languages, volunteering, skills and what you want to learn.</p></div>
+            <div class="step-card"><div class="step-no">05</div><h3>Meet people &amp; ask</h3><p>Talk to a teacher, student, professional or mentor. One question can open a door.</p></div>
+            <div class="step-card"><div class="step-no">06</div><h3>Take one small action</h3><p>Apply for a course, attend an event, send an email or submit an internship application.</p></div>
+          </div>
+          <div class="section-head" style="margin-top:28px; margin-bottom:14px;">
+            <div>
+              <h2 style="font-size:20px;">Make it yours</h2>
+              <p class="section-sub" style="margin-top:6px;">Tick the steps you've completed to track your progress.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div id="roadTasks"></div>
+          </div>
+          <div class="section-head" style="margin-top:28px; margin-bottom:14px;">
+            <div>
+              <h2 style="font-size:20px;">Not sure what to choose?</h2>
+              <p class="section-sub" style="margin-top:6px;">Start with what you want your everyday life to feel like.</p>
+            </div>
+          </div>
+          <div class="grid cards-3">
+            <div class="feature bg-blue"><div class="feature-icon">🧩</div><h3>I like solving problems</h3><p>Explore technology, science, healthcare, engineering or research.</p></div>
+            <div class="feature bg-pink"><div class="feature-icon">🎭</div><h3>I like making things</h3><p>Explore design, media, writing, art, marketing or entrepreneurship.</p></div>
+            <div class="feature bg-yellow"><div class="feature-icon">🤝</div><h3>I like helping people</h3><p>Explore education, healthcare, community projects or social work.</p></div>
+          </div>
+        </section>
+
+        <section id="page-opportunities" class="page-panel section">
+          <div class="eyebrow">Open doors, one discovery at a time</div>
+          <h1 class="section-title">Opportunities worth exploring ✨</h1>
+          <p class="lead">Find scholarships, exchanges, volunteering, competitions and events. Save what interests you, then confirm dates and eligibility with the official provider.</p>
+          <div class="toolbar" role="search" aria-label="Filter opportunities">
+            <input id="oppSearch" type="search" placeholder="Search opportunities, skills, interests..." aria-label="Search opportunities" oninput="renderResources('opp')">
+            <select id="oppType" aria-label="Opportunity type" onchange="renderResources('opp')">
+              <option value="all">All types</option><option>Scholarship</option><option>Volunteering</option><option>Exchange</option><option>Event</option><option>Competition</option>
+            </select>
+            <select id="oppCost" aria-label="Opportunity cost" onchange="renderResources('opp')">
+              <option value="all">Any cost</option><option>Free</option><option>Discount</option>
+            </select>
+          </div>
+          <div class="grid-3" id="oppGrid" aria-live="polite"></div>
+        </section>
+
+        <section id="page-courses" class="page-panel section">
+          <div class="eyebrow">Grow a skill at your own pace</div>
+          <h1 class="section-title">Free courses to try 📚</h1>
+          <p class="lead">Explore beginner-friendly learning in technology, creative work, business, languages and study skills. Check each provider for current prices and certificate terms.</p>
+          <div class="toolbar" role="search" aria-label="Filter courses">
+            <input id="courseSearch" type="search" placeholder="Search coding, languages, design..." aria-label="Search courses" oninput="renderResources('course')">
+            <select id="courseCategory" aria-label="Course topic" onchange="renderResources('course')">
+              <option value="all">All topics</option><option>Technology</option><option>Creative</option><option>Business</option><option>Languages</option><option>Study skills</option>
+            </select>
+            <select id="coursePrice" aria-label="Course price" onchange="renderResources('course')">
+              <option value="all">Free &amp; discounted</option><option>Free</option><option>Discount</option>
+            </select>
+          </div>
+          <div class="grid-3" id="courseGrid" aria-live="polite"></div>
+        </section>
+
+        <section id="page-jobs" class="page-panel section">
+          <div class="eyebrow">Small steps build real experience</div>
+          <h1 class="section-title">Jobs, internships &amp; projects 💼</h1>
+          <p class="lead">Look for age-appropriate internships, part-time work, volunteering and portfolio projects. Always confirm eligibility, hours, safety and contract details before you apply.</p>
+          <div class="toolbar" role="search" aria-label="Filter jobs and internships">
+            <input id="jobSearch" type="search" placeholder="Search roles, skills, experience..." aria-label="Search jobs and internships" oninput="renderResources('job')">
+            <select id="jobKind" aria-label="Experience type" onchange="renderResources('job')">
+              <option value="all">All experience</option><option>Internship</option><option>Part-time</option><option>Portfolio project</option><option>Volunteering</option>
+            </select>
+            <select id="jobMode" aria-label="Work format" onchange="renderResources('job')">
+              <option value="all">Any format</option><option>Remote</option><option>In person</option><option>Hybrid</option>
+            </select>
+          </div>
+          <div class="grid-3" id="jobGrid" aria-live="polite"></div>
+        </section>
+
+        <section id="page-people" class="page-panel section">
+          <div class="eyebrow">You don't have to figure it out alone</div>
+          <h1 class="section-title">Find your people 🫶</h1>
+          <p class="lead">A thoughtful conversation can make the next step feel clearer. Start with people you already trust, and take your time building new connections.</p>
+          <h2 class="sr-only">People who can help</h2>
+          <div class="grid-3">
+            <article class="feature-card">
+              <div class="feature-icon">🧑‍🏫</div><h3>Talk with a teacher</h3>
+              <p>Ask a teacher or school counselor about study paths, application steps or someone you could speak with.</p>
+              <div class="meta"><span class="tag">A trusted first step</span></div>
+              <button class="btn btn-light" type="button" onclick="go('tools')">Plan what to ask →</button>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon">👩‍🎓</div><h3>Hear from students</h3>
+              <p>Ask current students what their week is like, what surprised them and what they would do differently.</p>
+              <div class="meta"><span class="tag">Real experiences</span></div>
+              <button class="btn btn-light" type="button" onclick="go('opportunities')">Find a student event →</button>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon">🌱</div><h3>Learn from a mentor</h3>
+              <p>Look for a school-approved or established mentoring programme connected to an interest you want to explore.</p>
+              <div class="meta"><span class="tag">Grow at your pace</span></div>
+              <a class="btn btn-light" href="https://youth.europa.eu/" target="_blank" rel="noopener noreferrer">Explore youth programmes ↗</a>
+            </article>
+          </div>
+          <div class="card people-note">
+            <h3>A few easy conversation starters</h3>
+            <div class="grid-3">
+              <p>“What do you wish you knew before you started?”</p>
+              <p>“What does a normal day in this field look like?”</p>
+              <p>“What's one small step I could take this month?”</p>
+            </div>
+            <p class="section-sub">Keep personal details private when meeting someone new. Choose public or school-supported settings, and involve a trusted adult if anything feels uncomfortable.</p>
+          </div>
+        </section>
+
+        <section id="page-tools" class="page-panel section">
+          <div class="eyebrow">A little structure, without the pressure</div>
+          <h1 class="section-title">Your student toolkit 🧰</h1>
+          <p class="lead">Make a flexible plan for your week and get a quick budget snapshot. Your plan stays in this browser.</p>
+          <h2 class="sr-only">Planning tools</h2>
+          <div class="tool-grid">
+            <div class="tool-box">
+              <h3>Weekly plan</h3>
+              <p class="section-sub">Choose one school task, one future step and one thing that helps you recharge.</p>
+              <label for="pageSchoolFocus">School focus</label>
+              <input id="pageSchoolFocus" placeholder="Finish biology revision">
+              <label for="pageFutureFocus">Future action</label>
+              <input id="pageFutureFocus" placeholder="Research two course options">
+              <label for="pagePersonalFocus">Personal reminder</label>
+              <input id="pagePersonalFocus" placeholder="Take a proper break">
+              <div class="tool-actions"><button class="btn btn-primary" type="button" onclick="saveChecklist('page')">Save my plan</button></div>
+              <div id="pagePlanOutput" class="tool-output" role="status" aria-live="polite"></div>
+            </div>
+            <div class="tool-box">
+              <h3>Budget snapshot</h3>
+              <p class="section-sub">Estimate what is available, what you need and what you hope to save.</p>
+              <label for="pageBudgetAvailable">Budget available (€)</label>
+              <input id="pageBudgetAvailable" type="number" min="0" step="0.01" value="600">
+              <label for="pageBudgetNeeds">Tuition / essentials (€)</label>
+              <input id="pageBudgetNeeds" type="number" min="0" step="0.01" value="350">
+              <label for="pageBudgetSave">Saving goal (€)</label>
+              <input id="pageBudgetSave" type="number" min="0" step="0.01" value="150">
+              <div class="tool-actions"><button class="btn btn-primary" type="button" onclick="calculateBudget('page')">Calculate budget</button></div>
+              <div id="pageBudgetOutput" class="tool-output" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="section-sub toolkit-note">This is a planning aid, not financial advice. Update your estimates as costs become clearer.</p>
+        </section>
+
+        <section id="page-profile" class="page-panel section">
+          <div class="eyebrow">This space is yours</div>
+          <h1 class="section-title">Your profile, your pace 🌷</h1>
+          <p class="lead">A little snapshot of what you're curious about. Use it to keep your goals close as you explore what comes next.</p>
+
+          <div class="profile-hero">
+            <div class="profile-face">🌼</div>
+            <div style="flex:1">
+              <h2 id="profileDisplay">Future explorer</h2>
+              <p id="profileSummary">Grade 12 student · Still figuring it out, and that's okay.</p>
+              <div class="meta" style="margin-top:9px">
+                <span class="tag" id="profileInterestTag">I'm still exploring</span>
+                <span class="tag" id="profileGoalTag">Explore my options</span>
+              </div>
+            </div>
+            <button class="btn btn-secondary" type="button" onclick="editProfile()">Edit profile</button>
+          </div>
+
+          <div class="grid profile-grid">
+            <div class="card">
+              <h3>🌟 Tell us a little about you</h3>
+              <p class="section-sub">Your details stay in this browser and are not sent anywhere.</p>
+              <form id="profileForm" onsubmit="saveProfile(event)">
+                <label for="profileName">What should we call you?</label>
+                <input id="profileName" name="name" autocomplete="given-name" placeholder="Your first name or nickname">
+
+                <label for="profileInterest">What interests you?</label>
+                <select id="profileInterest" name="interest">
+                  <option value="I'm still exploring">I'm still exploring</option>
+                  <option value="Technology &amp; coding">Technology &amp; coding</option>
+                  <option value="Health &amp; helping people">Health &amp; helping people</option>
+                  <option value="Art, design &amp; media">Art, design &amp; media</option>
+                  <option value="Business &amp; entrepreneurship">Business &amp; entrepreneurship</option>
+                  <option value="Science &amp; environment">Science &amp; environment</option>
+                  <option value="Education &amp; languages">Education &amp; languages</option>
+                </select>
+
+                <label for="profileGoal">What's your next goal?</label>
+                <select id="profileGoal" name="goal">
+                  <option value="Explore my options">Explore my options</option>
+                  <option value="Find an internship">Find an internship</option>
+                  <option value="Learn a new skill">Learn a new skill</option>
+                  <option value="Prepare for university">Prepare for university</option>
+                  <option value="Find a part-time job">Find a part-time job</option>
+                  <option value="Meet a mentor">Meet a mentor</option>
+                </select>
+
+                <button class="btn btn-primary" type="submit" style="margin-top:16px">Save my profile</button>
+                <p id="profileSaveStatus" class="section-sub" role="status" aria-live="polite" style="margin:12px 0 0"></p>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3>💜 Your saved list</h3>
+              <p class="section-sub">Your quiz direction and saved resources stay together here. <strong id="profileSavedCount">0</strong> resources saved.</p>
+              <div id="savedList">
+                <div class="empty">Nothing saved just yet. Complete your quiz and your suggested direction will appear here.</div>
+              </div>
+              <button class="btn btn-secondary" type="button" onclick="go('opportunities')" style="margin-top:12px">Explore opportunities →</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="footer">NextStep is a student guidance concept for discovering university pathways and personal direction.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+  <svg class="scroll-guide" viewBox="0 0 44 560" preserveAspectRatio="none" aria-hidden="true">
+    <path id="scrollGuidePath" class="scroll-guide-path" d="M22 36 C39 82, 5 118, 22 162 S39 244, 22 280 S5 364, 22 402 S39 474, 22 524" />
+    <path class="scroll-guide-home" d="M10 17 22 7 34 17 31.5 20 29 18v12H15V18l-2.5 2z M20 30v-7h4v7z" />
+    <path class="scroll-guide-college" d="m6 542 16-9 16 9-16 9z M13 546v8c5 4 13 4 18 0v-8l-9 5z M37 543v10h2v-11z" />
+    <g id="scrollGuideDiamond">
+      <path class="scroll-guide-diamond" d="M0 -10 L10 0 L0 10 L-10 0 Z" />
+    </g>
+  </svg>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/MotionPathPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+  <script>
+    const tasks = [
+      { id: 'interests', title: 'Write down a few interests', desc: 'Notice what makes you curious.' },
+      { id: 'options', title: 'Explore different paths after grade 12', desc: 'University, work, training, or a mix.' },
+      { id: 'course', title: 'Try one free lesson or course', desc: 'Start with curiosity, not pressure.' },
+      { id: 'cv', title: 'Draft a first CV', desc: 'Projects and school experience count.' },
+      { id: 'person', title: 'Ask one person for advice', desc: 'A teacher, student or professional.' },
+      { id: 'apply', title: 'Take one small action', desc: 'Send an email, join an event or apply.' }
+    ];
+
+    let completed = new Set(['interests', 'options']);
+
+    function go(page) {
+      activatePage(page);
+    }
+
+    function toast(msg) {
+      const toastEl = document.getElementById('toast');
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    function renderTaskList(targetId) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      target.innerHTML = tasks.map(task => `
+        <label class="task ${completed.has(task.id) ? 'done' : ''}">
+          <input type="checkbox" ${completed.has(task.id) ? 'checked' : ''} onchange="toggleTask('${task.id}', this.checked)">
+          <span style="flex:1">
+            <b>${task.title}</b>
+            <small>${task.desc}</small>
+          </span>
+        </label>
+      `).join('');
+    }
+
+    function renderAllTasks() {
+      renderTaskList('roadTasks');
+    }
+
+    function toggleTask(id, checked) {
+      if (checked) completed.add(id); else completed.delete(id);
+      renderAllTasks();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const doneCount = completed.size;
+      const percent = Math.round((doneCount / tasks.length) * 100);
+      const roadProgress = document.getElementById('roadProgress');
+      const roadText = document.getElementById('roadProgressLabel');
+      const sideProgress = document.getElementById('sideProgress');
+      const sideText = document.getElementById('sideProgressText');
+
+      if (roadProgress) roadProgress.style.width = percent + '%';
+      if (roadText) roadText.textContent = `${doneCount} of ${tasks.length} steps completed`;
+      if (sideProgress) sideProgress.style.width = percent + '%';
+      if (sideText) sideText.textContent = `${doneCount} of ${tasks.length} starter steps done`;
+    }
+
+    function activatePage(pageName) {
+      const pages = document.querySelectorAll('.page-panel');
+      pages.forEach(panel => {
+        const isActive = panel.id === `page-${pageName}` || (pageName === 'home' && panel.id === 'page-home');
+        panel.classList.toggle('active', isActive);
+      });
+
+      document.querySelectorAll('.nav button[data-page]').forEach(button => {
+        button.classList.toggle('active', button.dataset.page === pageName);
+      });
+
+      closeNavMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    }
+
+    const sidebar = document.querySelector('.sidebar');
+    const navToggle = document.querySelector('.nav-toggle');
+
+    function closeNavMenu() {
+      sidebar.classList.remove('nav-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = sidebar.classList.toggle('nav-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', event => {
+      if (!sidebar.contains(event.target)) closeNavMenu();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && sidebar.classList.contains('nav-open')) {
+        closeNavMenu();
+        navToggle.focus();
+      }
+    });
+
+    document.querySelectorAll('.nav button[data-page]').forEach(button => {
+      button.addEventListener('click', () => activatePage(button.dataset.page));
+    });
+
+    const facultyProfiles = {
+      tech: { name: 'Technology & Engineering', direction: 'STEM', summary: 'Best for students who enjoy coding, logic, problem solving and building things.', skills: ['Coding', 'Math', 'Research', 'Digital skills'], colleges: ['UBT', 'AAB College', 'University of Prishtina', 'RIT Kosovo'] },
+      health: { name: 'Health & Life Sciences', direction: 'Healthcare', summary: 'Great for students who love science, helping people and practical care careers.', skills: ['Biology', 'Empathy', 'Research', 'Communication'], colleges: ['University of Prishtina', 'AAB College', 'Medical academies', 'Health faculties'] },
+      business: { name: 'Business & Economics', direction: 'Business', summary: 'A fit for future leaders, strategists, marketers and entrepreneurial thinkers.', skills: ['Leadership', 'Marketing', 'Plans', 'Communication'], colleges: ['AAB College', 'UBT', 'University of Prishtina', 'Business schools'] },
+      design: { name: 'Arts, Design & Media', direction: 'Creative', summary: 'Perfect if you enjoy visual storytelling, creativity, branding and creative digital work.', skills: ['Design', 'Creativity', 'Storytelling', 'Visual thinking'], colleges: ['AAB College', 'Academy of Arts', 'Media schools', 'Creative institutes'] },
+      humanities: { name: 'Humanities & Social Sciences', direction: 'People & society', summary: 'Strong for students who care about culture, society, writing and social understanding.', skills: ['Writing', 'Research', 'Critical thinking', 'Communication'], colleges: ['University of Prishtina', 'Humanities faculties', 'Public policy schools', 'Social science programmes'] },
+      education: { name: 'Education & Teaching', direction: 'Education', summary: 'Ideal for students who enjoy guiding, mentoring and helping others learn.', skills: ['Teaching', 'Patience', 'Planning', 'Mentoring'], colleges: ['University of Prishtina', 'AAB College', 'Teacher training colleges', 'Education faculties'] }
+    };
+
+    const opportunityResources = [
+      { id: 'opp1', type: 'Scholarship', cost: 'Free', logo: '🎓', name: 'Scholarship search', description: 'Explore scholarships and financial aid through universities, government portals and trusted foundations.', tags: ['Funding', 'Education'], url: 'https://www.european-funding-guide.eu/' },
+      { id: 'opp2', type: 'Exchange', cost: 'Free', logo: '🌍', name: 'European Youth Portal', description: 'Discover youth opportunities, volunteering, exchanges and initiatives across Europe. Eligibility varies by programme.', tags: ['Youth', 'Europe'], url: 'https://youth.europa.eu/' },
+      { id: 'opp3', type: 'Exchange', cost: 'Free', logo: '✈️', name: 'Erasmus+ opportunities', description: 'Learn about youth exchanges, learning mobility and programmes. Check country, age and application rules.', tags: ['Exchange', 'Learning'], url: 'https://erasmus-plus.ec.europa.eu/' },
+      { id: 'opp4', type: 'Volunteering', cost: 'Free', logo: '🌱', name: 'Youth volunteering ideas', description: 'Build experience by helping a local cause, community group, school event or environmental project.', tags: ['Experience', 'Community'], url: 'https://youth.europa.eu/go-abroad/volunteering_en' },
+      { id: 'opp5', type: 'Competition', cost: 'Free', logo: '🏆', name: 'Student competitions', description: 'Search for challenges in science, writing, coding, entrepreneurship and creative work.', tags: ['Portfolio', 'Skills'], url: 'https://www.youthop.com/' },
+      { id: 'opp6', type: 'Event', cost: 'Free', logo: '🎤', name: 'Free public webinars', description: 'Look for free talks and online events hosted by universities, NGOs and professional communities.', tags: ['Events', 'Networking'], url: 'https://www.eventbrite.com/' }
+    ];
+
+    const courseResources = [
+      { id: 'c1', category: 'Study skills', price: 'Free', logo: '🧠', name: 'Khan Academy', description: 'Free lessons and practice across maths, science, computing and more. Great for strengthening school foundations.', tags: ['Self-paced', 'Beginner'], url: 'https://www.khanacademy.org/' },
+      { id: 'c2', category: 'Technology', price: 'Free', logo: '💻', name: 'freeCodeCamp', description: 'Learn web development and programming through hands-on exercises and projects.', tags: ['Coding', 'Projects'], url: 'https://www.freecodecamp.org/' },
+      { id: 'c3', category: 'Technology', price: 'Free', logo: '🧩', name: 'CS50 by Harvard', description: 'A popular introduction to computer science. Check the course page for certificate options and requirements.', tags: ['Computer science', 'Beginner'], url: 'https://cs50.harvard.edu/x/' },
+      { id: 'c4', category: 'Study skills', price: 'Free', logo: '📖', name: 'OpenLearn', description: 'Free short courses from The Open University covering work, study, society, business and personal development.', tags: ['Short courses', 'Learning'], url: 'https://www.open.edu/openlearn/' },
+      { id: 'c5', category: 'Languages', price: 'Free', logo: '🦉', name: 'Duolingo', description: 'Practise languages in short daily sessions. Optional paid plans exist; compare features before subscribing.', tags: ['Languages', 'Daily practice'], url: 'https://www.duolingo.com/' },
+      { id: 'c6', category: 'Creative', price: 'Free', logo: '🎨', name: 'Canva Design School', description: 'Explore design tutorials and learn practical visual communication skills. Some platform features may be paid.', tags: ['Design', 'Creative skills'], url: 'https://www.canva.com/designschool/' },
+      { id: 'c7', category: 'Business', price: 'Free', logo: '📈', name: 'HubSpot Academy', description: 'Build practical marketing, communication and business skills through free online lessons.', tags: ['Marketing', 'Business'], url: 'https://academy.hubspot.com/' }
+    ];
+
+    const jobResources = [
+      { id: 'job1', type: 'Internship', mode: 'In person', logo: '🌱', name: 'Find a student internship', description: 'Search local companies, NGOs, hospitals, studios or public institutions for structured student placements.', tags: ['Experience', 'Beginner'], url: 'https://www.linkedin.com/jobs/' },
+      { id: 'job2', type: 'Part-time', mode: 'In person', logo: '🧋', name: 'Entry-level & part-time roles', description: 'Explore suitable part-time work and entry-level roles. Confirm age requirements, hours and contract details.', tags: ['First job', 'Work experience'], url: 'https://www.linkedin.com/jobs/' },
+      { id: 'job3', type: 'Portfolio project', mode: 'Remote', logo: '💻', name: 'Remote project experience', description: 'Create a small website, translation sample, design portfolio, research summary or community project to show your skills.', tags: ['Portfolio', 'Flexible'], url: 'https://github.com/' },
+      { id: 'job4', type: 'Volunteering', mode: 'Hybrid', logo: '🤝', name: 'Volunteer with a cause', description: 'Gain teamwork and communication experience while helping a cause you care about.', tags: ['Community', 'People skills'], url: 'https://youth.europa.eu/go-abroad/volunteering_en' },
+      { id: 'job5', type: 'Portfolio project', mode: 'Remote', logo: '🖼️', name: 'Build a portfolio online', description: 'Collect your best school projects, writing, photography, designs, code or presentations in one simple place.', tags: ['Show your work', 'Creative'], url: 'https://www.canva.com/' },
+      { id: 'job6', type: 'Internship', mode: 'In person', logo: '👀', name: 'Ask for job shadowing', description: 'Contact a professional or organisation and ask whether you can observe their work for a day or a few hours.', tags: ['Explore careers', 'Networking'], url: 'https://www.linkedin.com/' }
+    ];
+
+    const savedResourceSets = {
+      opp: new Set(JSON.parse(localStorage.getItem('savedOpps') || '[]')),
+      course: new Set(JSON.parse(localStorage.getItem('savedCourses') || '[]')),
+      job: new Set(JSON.parse(localStorage.getItem('savedJobs') || '[]'))
+    };
+    const resourceGroups = {
+      opp: { items: opportunityResources, gridId: 'oppGrid', searchId: 'oppSearch', filterId: 'oppType', extraFilterId: 'oppCost', extraKey: 'cost', emptyMessage: 'No opportunities match your filters yet. Try a different keyword or type.' },
+      course: { items: courseResources, gridId: 'courseGrid', searchId: 'courseSearch', filterId: 'courseCategory', extraFilterId: 'coursePrice', extraKey: 'price', emptyMessage: 'No courses match your filters yet. Try a different keyword or topic.' },
+      job: { items: jobResources, gridId: 'jobGrid', searchId: 'jobSearch', filterId: 'jobKind', extraFilterId: 'jobMode', extraKey: 'mode', emptyMessage: 'No jobs or internships match your filters yet. Try a different keyword or format.' }
+    };
+
+    function renderResources(type) {
+      const group = resourceGroups[type];
+      const grid = document.getElementById(group.gridId);
+      if (!grid) return;
+
+      const search = document.getElementById(group.searchId).value.trim().toLocaleLowerCase();
+      const selectedFilter = document.getElementById(group.filterId).value;
+      const selectedExtra = document.getElementById(group.extraFilterId).value;
+      const filterKey = type === 'opp' ? 'type' : type === 'course' ? 'category' : 'type';
+      const filtered = group.items.filter(item => {
+        const matchesText = !search || [item.name, item.description, item[filterKey], item.mode, ...item.tags].join(' ').toLocaleLowerCase().includes(search);
+        const matchesFilter = selectedFilter === 'all' || item[filterKey] === selectedFilter;
+        const matchesExtra = selectedExtra === 'all' || item[group.extraKey] === selectedExtra;
+        return matchesText && matchesFilter && matchesExtra;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">${group.emptyMessage}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isSaved = savedResourceSets[type].has(item.id);
+        const detail = type === 'job'
+          ? `<span class="pill">${item.type}</span><span class="tag">${item.mode}</span>`
+          : `<span class="pill">${type === 'course' ? item.price : item.cost}</span>`;
+        return `
+          <article class="resource-card">
+            <div class="resource-top">
+              <div class="resource-logo">${item.logo}</div>
+              <button class="save-btn ${isSaved ? 'saved' : ''}" type="button" aria-pressed="${isSaved}" onclick="toggleSave('${item.id}', '${type}')">${isSaved ? '♥ Saved' : '♡ Save'}</button>
+            </div>
+            <div>
+              <h3>${item.name}</h3>
+              <div class="meta" style="margin-top:7px">${detail}</div>
+            </div>
+            <p>${item.description}</p>
+            <div class="meta">${item.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
+            <a class="btn btn-light" href="${item.url}" target="_blank" rel="noopener noreferrer">Visit official resource ↗</a>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateSavedCount() {
+      const savedCount = Object.values(savedResourceSets).reduce((total, items) => total + items.size, 0);
+      const dashboardCount = document.getElementById('statSaved');
+      const profileCount = document.getElementById('profileSavedCount');
+      if (dashboardCount) dashboardCount.textContent = String(savedCount);
+      if (profileCount) profileCount.textContent = String(savedCount);
+    }
+
+    function toggleSave(id, type) {
+      const group = resourceGroups[type];
+      if (!group || !group.items.some(item => item.id === id)) {
+        console.error(`Cannot save unknown resource: ${type}/${id}`);
+        return;
+      }
+
+      const saved = savedResourceSets[type];
+      if (saved.has(id)) saved.delete(id);
+      else saved.add(id);
+
+      const storageKey = type === 'opp' ? 'savedOpps' : type === 'course' ? 'savedCourses' : 'savedJobs';
+      localStorage.setItem(storageKey, JSON.stringify(Array.from(saved)));
+      renderResources(type);
+      updateSavedCount();
+      renderProfileSavedList();
+    }
+
+    function renderProfile() {
+      const savedProfile = JSON.parse(localStorage.getItem('studentProfile') || 'null');
+      const name = savedProfile && savedProfile.name ? savedProfile.name : '';
+      const interest = savedProfile && savedProfile.interest ? savedProfile.interest : "I'm still exploring";
+      const goal = savedProfile && savedProfile.goal ? savedProfile.goal : 'Explore my options';
+
+      document.getElementById('profileName').value = name;
+      document.getElementById('profileInterest').value = interest;
+      document.getElementById('profileGoal').value = goal;
+      document.getElementById('profileDisplay').textContent = name || 'Future explorer';
+      document.getElementById('profileSummary').textContent = name
+        ? `Grade 12 student · Working toward ${goal.toLowerCase()}.`
+        : "Grade 12 student · Still figuring it out, and that's okay.";
+      document.getElementById('profileInterestTag').textContent = interest;
+      document.getElementById('profileGoalTag').textContent = goal;
+      updateSavedCount();
+
+      renderProfileSavedList();
+    }
+
+    function renderProfileSavedList() {
+      const target = document.getElementById('savedList');
+      const savedMatch = JSON.parse(localStorage.getItem('futureMatch') || 'null');
+      if (!target) return;
+      target.replaceChildren();
+
+      if (savedMatch) {
+        const profile = facultyProfiles[savedMatch.faculty] || facultyProfiles.tech;
+        const card = document.createElement('div');
+        card.className = 'saved-match';
+        const title = document.createElement('h3');
+        title.textContent = savedMatch.name ? `${savedMatch.name}'s suggested direction` : 'Your suggested direction';
+        card.append(title);
+
+        const direction = document.createElement('p');
+        direction.className = 'section-sub';
+        direction.textContent = profile.name;
+        card.append(direction);
+
+        const skills = document.createElement('div');
+        skills.className = 'tag-row';
+        profile.skills.forEach(skill => {
+          const tag = document.createElement('span');
+          tag.className = 'tag';
+          tag.textContent = skill;
+          skills.append(tag);
+        });
+        card.append(skills);
+        target.append(card);
+      }
+
+      const savedItems = Object.entries(resourceGroups).flatMap(([type, group]) =>
+        group.items.filter(item => savedResourceSets[type].has(item.id)).map(item => ({ ...item, type }))
+      );
+      if (savedItems.length) {
+        const list = document.createElement('div');
+        list.className = 'saved-resources';
+        savedItems.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'saved-resource';
+          const details = document.createElement('div');
+          const title = document.createElement('strong');
+          title.textContent = `${item.logo} ${item.name}`;
+          const type = document.createElement('small');
+          type.textContent = item.type === 'opp' ? 'Opportunity' : item.type === 'course' ? 'Course' : 'Experience';
+          details.append(title, type);
+          const remove = document.createElement('button');
+          remove.className = 'save-btn saved';
+          remove.type = 'button';
+          remove.textContent = 'Remove';
+          remove.setAttribute('aria-label', `Remove ${item.name} from saved items`);
+          remove.addEventListener('click', () => toggleSave(item.id, item.type));
+          row.append(details, remove);
+          list.append(row);
+        });
+        target.append(list);
+      }
+
+      if (!savedMatch && !savedItems.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'Nothing saved just yet. Save an opportunity, course or experience, or complete your quiz to see your suggested direction here.';
+        target.append(empty);
+      }
+    }
+
+    function saveProfile(event) {
+      event.preventDefault();
+      const profile = {
+        name: document.getElementById('profileName').value.trim(),
+        interest: document.getElementById('profileInterest').value,
+        goal: document.getElementById('profileGoal').value
+      };
+
+      localStorage.setItem('studentProfile', JSON.stringify(profile));
+      renderProfile();
+      document.getElementById('profileSaveStatus').textContent = 'Your profile is saved on this device.';
+    }
+
+    function editProfile() {
+      document.getElementById('profileName').focus();
+    }
+
+    function calculateMatch() {
+      const selected = Array.from(document.querySelectorAll('input[type="radio"]:checked'));
+      const score = { tech: 0, health: 0, business: 0, design: 0, humanities: 0, education: 0 };
+
+      selected.forEach(option => {
+        try {
+          const values = JSON.parse(option.value);
+          Object.entries(values).forEach(([key, value]) => {
+            if (score[key] !== undefined) score[key] += Number(value || 0);
+          });
+        } catch (error) {
+          console.error('Quiz error', error);
+        }
+      });
+
+      let bestFaculty = 'tech';
+      Object.keys(score).forEach(faculty => {
+        if (score[faculty] > score[bestFaculty]) bestFaculty = faculty;
+      });
+
+      const profile = facultyProfiles[bestFaculty];
+      const studentName = document.getElementById('studentName').value.trim() || 'Future explorer';
+      const result = document.getElementById('quizResult');
+
+      result.innerHTML = `
+        <h3 style="margin:0 0 8px; color: var(--primary); font-size: 1.2rem;">${studentName}, your best fit is:</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div>
+            <div class="eyebrow" style="margin: 0 0 10px;">Recommended direction</div>
+            <h2 style="margin: 0 0 8px; color: var(--primary); font-size: 1.8rem;">${profile.name}</h2>
+            <p style="margin:0; color: var(--muted); line-height: 1.6;">${profile.summary}</p>
+          </div>
+          <span class="tag" style="font-size: 0.78rem; padding: 10px 12px;">${profile.direction}</span>
+        </div>
+        <div style="margin-top: 18px;">
+          <div class="eyebrow" style="margin-bottom: 10px;">Skills to build</div>
+          <div class="tag-row">
+            ${profile.skills.map(skill => `<span class="tag">${skill}</span>`).join('')}
+          </div>
+        </div>
+        <div style="margin-top: 18px;">
+          <div class="eyebrow" style="margin-bottom: 10px;">Suggested colleges</div>
+          <div class="tag-row">
+            ${profile.colleges.map(college => `<span class="tag">${college}</span>`).join('')}
+          </div>
+        </div>
+      `;
+
+      const match = { name: studentName, faculty: bestFaculty };
+      localStorage.setItem('futureMatch', JSON.stringify(match));
+      renderSavedMatch();
+      renderProfileSavedList();
+    }
+
+    function renderSavedMatch() {
+      const savedMatch = JSON.parse(localStorage.getItem('futureMatch') || 'null');
+      const target = document.getElementById('savedQuizResult');
+      if (!target) return;
+
+      if (!savedMatch) {
+        target.innerHTML = '<h3>Saved match</h3><p class="section-sub" style="margin: 0;">Your last result will appear here after you complete the quiz.</p>';
+        return;
+      }
+
+      const profile = facultyProfiles[savedMatch.faculty] || facultyProfiles.tech;
+      target.innerHTML = `
+        <h3>Saved match</h3>
+        <p class="section-sub" style="margin: 0 0 10px;">${savedMatch.name || 'Future explorer'} • ${profile.name}</p>
+        <div class="tag-row">
+          ${profile.skills.map(skill => `<span class="tag">${skill}</span>`).join('')}
+        </div>
+      `;
+    }
+
+    function saveChecklist(location = 'home') {
+      const inputIds = location === 'page'
+        ? ['pageSchoolFocus', 'pageFutureFocus', 'pagePersonalFocus']
+        : ['schoolFocus', 'futureFocus', 'personalFocus'];
+      const plan = [
+        ...inputIds.map(id => document.getElementById(id).value.trim())
+      ].filter(Boolean);
+      const output = document.getElementById(location === 'page' ? 'pagePlanOutput' : 'planOutput');
+      if (!plan.length) {
+        output.textContent = 'Add at least one plan item to get started.';
+        return;
+      }
+
+      localStorage.setItem('weeklyPlan', JSON.stringify(plan));
+      output.replaceChildren();
+      plan.forEach(item => {
+        const line = document.createElement('div');
+        line.textContent = `✓ ${item}`;
+        output.append(line);
+      });
+    }
+
+    function calculateBudget(location = 'home') {
+      const inputIds = location === 'page'
+        ? ['pageBudgetAvailable', 'pageBudgetNeeds', 'pageBudgetSave']
+        : ['budgetAvailable', 'budgetNeeds', 'budgetSave'];
+      const [availableInput, needsInput, saveInput] = inputIds.map(id => document.getElementById(id));
+      const available = Number(availableInput.value);
+      const needs = Number(needsInput.value);
+      const saveGoal = Number(saveInput.value);
+      const output = document.getElementById(location === 'page' ? 'pageBudgetOutput' : 'budgetOutput');
+
+      if ([available, needs, saveGoal].some(value => !Number.isFinite(value) || value < 0)) {
+        output.textContent = 'Enter valid amounts of zero or more for each budget field.';
+        return;
+      }
+
+      const left = available - needs - saveGoal;
+      localStorage.setItem('studentBudget', JSON.stringify({ available, needs, saveGoal }));
+      output.replaceChildren();
+      [
+        `Needs: €${needs.toFixed(2)}`,
+        `Save: €${saveGoal.toFixed(2)}`,
+        `Leftover: €${left.toFixed(2)}`
+      ].forEach(summary => {
+        const line = document.createElement('div');
+        line.textContent = summary;
+        output.append(line);
+      });
+    }
+
+    function restoreToolkit() {
+      const savedPlan = JSON.parse(localStorage.getItem('weeklyPlan') || '[]');
+      const planInputs = ['SchoolFocus', 'FutureFocus', 'PersonalFocus'];
+      const homeOutput = document.getElementById('planOutput');
+      const pageOutput = document.getElementById('pagePlanOutput');
+
+      if (Array.isArray(savedPlan) && savedPlan.length) {
+        planInputs.forEach((suffix, index) => {
+          const value = savedPlan[index] || '';
+          document.getElementById(suffix.charAt(0).toLowerCase() + suffix.slice(1)).value = value;
+          document.getElementById(`page${suffix}`).value = value;
+        });
+        [homeOutput, pageOutput].forEach(output => {
+          savedPlan.forEach(item => {
+            const line = document.createElement('div');
+            line.textContent = `✓ ${item}`;
+            output.append(line);
+          });
+        });
+      }
+
+      const savedBudget = JSON.parse(localStorage.getItem('studentBudget') || 'null');
+      if (savedBudget) {
+        ['budgetAvailable', 'budgetNeeds', 'budgetSave'].forEach((id, index) => {
+          const key = ['available', 'needs', 'saveGoal'][index];
+          document.getElementById(id).value = savedBudget[key];
+          document.getElementById(`page${id.charAt(0).toUpperCase()}${id.slice(1)}`).value = savedBudget[key];
+        });
+        calculateBudget('home');
+        calculateBudget('page');
+      }
+    }
+
+    renderSavedMatch();
+    renderProfile();
+    Object.keys(resourceGroups).forEach(renderResources);
+    updateSavedCount();
+    restoreToolkit();
+
+    gsap.registerPlugin(MotionPathPlugin, ScrollTrigger);
+    gsap.to('#scrollGuideDiamond', {
+      motionPath: {
+        path: '#scrollGuidePath',
+        align: '#scrollGuidePath',
+        alignOrigin: [0.5, 0.5],
+        autoRotate: false
+      },
+      ease: 'none',
+      scrollTrigger: {
+        trigger: document.documentElement,
+        start: 'top top',
+        end: () => Math.max(1, ScrollTrigger.maxScroll(window)),
+        scrub: 0.5,
+        invalidateOnRefresh: true
+      }
+    });
+  </script>
+</body>
+</html>

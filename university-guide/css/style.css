@@ -1,0 +1,1320 @@
+/* =========================================================
+   NextStep University Guide - shared stylesheet
+   The look copies the main NextStep app (../index.html):
+   same colours, sidebar, cards, buttons and breakpoints.
+   Mobile-first: base rules are for phones; media queries at
+   the bottom add tablet (600px+) and desktop (960px+) rules.
+   ========================================================= */
+
+
+/* ---------- 1. Design tokens (same values as NextStep) ---------- */
+:root {
+  /* Brand colours */
+  --main: #90caf9;          /* NextStep sky blue */
+  --primary: #234c63;       /* headings, buttons, links */
+  --primary-light: #2f6d8d; /* second colour of the button gradient */
+  --green: #2f7d47;         /* current page, success (darker than NextStep's #379956 for readable text) */
+  --yellow: #ffc85b;        /* small highlights */
+  --white: #ffffff;
+  --ink: #1f2a37;           /* body text */
+  --muted: #4f6172;         /* secondary text */
+  --error: #b42318;
+
+  /* Surfaces */
+  --glass: rgba(255, 255, 255, 0.78);   /* card background */
+  --glass-strong: rgba(255, 255, 255, 0.9);
+  --tint: rgba(35, 76, 99, 0.06);       /* soft fills (tags, nav items) */
+  --line: rgba(35, 76, 99, 0.1);        /* borders */
+  --shadow: 0 18px 40px rgba(35, 76, 99, 0.12);
+  --shadow-hover: 0 22px 44px rgba(35, 76, 99, 0.18);
+
+  /* Motion: one strong ease-out curve for every UI transition */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Type */
+  --font: Arial, Helvetica, sans-serif;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 52px;
+
+  /* Corners (NextStep uses big, soft corners) */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 30px;
+}
+
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  line-height: 1.6;
+  /* Same soft sky gradient as the NextStep dashboard */
+  background: linear-gradient(180deg, var(--main) 0%, #cfe8ff 22%, #edf8ff 100%);
+  background-color: #edf8ff; /* colour under the gradient on very long pages */
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 0;
+}
+
+a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--primary);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 var(--space-3);
+  font-size: clamp(2.1rem, 8vw, 2.6rem);
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  letter-spacing: -0.04em;
+}
+
+h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.08rem;
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* Keyboard focus ring, same green as NextStep */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(47, 125, 71, 0.45);
+  outline-offset: 2px;
+}
+
+/* Text only screen readers can see */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 50;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 800;
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* Elements with the hidden attribute must stay hidden */
+[hidden] {
+  display: none !important;
+}
+
+
+/* ---------- 3. App layout (sidebar + main area) ---------- */
+.page-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-3) var(--space-6);
+}
+
+.app-layout {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.main-panel {
+  min-width: 0; /* lets long words wrap inside the grid */
+}
+
+
+/* ---------- 4. Sidebar and navigation ---------- */
+.sidebar {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* "nextstep" wordmark with the yellow sprout icon */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--primary);
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+}
+
+.brand-word span {
+  color: var(--green);
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--yellow), #ffe29a);
+  box-shadow: 0 12px 18px rgba(255, 200, 91, 0.35);
+  font-size: 1.2rem;
+}
+
+/* Hamburger button (hidden on desktop) */
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(35, 76, 99, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--primary);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.nav-label {
+  margin: 18px 8px 10px;
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+/* On phones the menu is closed until the button adds .nav-open */
+.site-nav {
+  display: none;
+  margin-top: var(--space-3);
+}
+
+.sidebar.nav-open .site-nav {
+  display: block;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: rgba(35, 76, 99, 0.04);
+  color: var(--primary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.nav-list a:hover {
+  background: rgba(35, 76, 99, 0.08);
+}
+
+/* Current page: same highlight as the active button in NextStep */
+.nav-list a[aria-current] {
+  border-color: rgba(47, 125, 71, 0.25);
+  background: linear-gradient(135deg, rgba(35, 76, 99, 0.1), rgba(55, 153, 86, 0.1));
+}
+
+.emoji {
+  width: 22px;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* Small card at the bottom of the sidebar (desktop only) */
+.side-bottom {
+  display: none;
+  margin-top: 20px;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.mini-title {
+  margin-bottom: var(--space-2);
+  color: var(--primary);
+  font-size: 0.93rem;
+  font-weight: 800;
+}
+
+.side-bottom p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+
+/* ---------- 5. Buttons, tags and links ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 13px 22px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.btn:hover {
+  box-shadow: 0 12px 20px rgba(35, 76, 99, 0.14);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: var(--white);
+}
+
+.btn-secondary {
+  border-color: rgba(35, 76, 99, 0.14);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--primary);
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.tag-public {
+  border-color: rgba(47, 125, 71, 0.25);
+  background: #dff1e4;
+  color: #22603a;
+}
+
+.tag-private {
+  border-color: rgba(201, 138, 0, 0.3);
+  background: #fff0cc;
+  color: #6b4a00;
+}
+
+.text-link {
+  color: var(--green);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+
+/* ---------- 6. Shared page pieces ---------- */
+.section {
+  margin-top: 40px;
+}
+
+.section-head {
+  margin-bottom: 18px;
+}
+
+.lead {
+  max-width: 62ch;
+  margin: 0 0 var(--space-5);
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.section-sub {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+/* White glass panel used for most boxes */
+.card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+}
+
+/* Headings inside cards are smaller than section headings */
+.card h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.page-intro {
+  padding-top: var(--space-5);
+}
+
+.footer {
+  margin-top: 40px;
+  padding: var(--space-5) 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  font-weight: 700;
+}
+
+
+/* ---------- 7. Home page ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  overflow: hidden;
+  padding: 24px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(144, 202, 249, 0.65), rgba(255, 255, 255, 0.7));
+  box-shadow: var(--shadow);
+}
+
+/* Soft coloured circles behind the hero, as on the NextStep home */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(10px);
+}
+
+.hero::before {
+  top: -70px;
+  right: 40px;
+  width: 260px;
+  height: 260px;
+  background: rgba(255, 200, 91, 0.2);
+}
+
+.hero::after {
+  bottom: -60px;
+  left: 40%;
+  width: 220px;
+  height: 220px;
+  background: rgba(55, 153, 86, 0.12);
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 10vw, 4rem);
+  line-height: 1.03;
+  letter-spacing: -0.05em;
+}
+
+.highlight {
+  color: var(--green);
+}
+
+/* Photo stack in the hero: three real campus photos */
+.hero-photos {
+  position: relative;
+  min-height: 260px;
+}
+
+.hero-photos img {
+  position: absolute;
+  width: 62%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 5px solid var(--white);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.hero-photos img:nth-of-type(1) { top: 0; left: 0; rotate: -4deg; }
+.hero-photos img:nth-of-type(2) { top: 18%; right: 0; rotate: 3deg; }
+.hero-photos img:nth-of-type(3) { bottom: 0; left: 18%; rotate: -1deg; }
+
+.floating-tag {
+  position: absolute;
+  z-index: 2;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--glass-strong);
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 800;
+  box-shadow: var(--shadow);
+}
+
+.tag-one { top: -6px; right: 4%; }
+.tag-two { bottom: 6%; right: 0; }
+
+/* Mini numbers under the hero buttons */
+.mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mini-stat {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.66);
+}
+
+.mini-stat strong {
+  display: block;
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+.mini-stat span {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+/* City chips */
+.city-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.city-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--primary);
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(35, 76, 99, 0.08);
+  transition: transform 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+
+.city-list a:hover {
+  background: var(--white);
+}
+
+.city-count {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #dff1e4;
+  color: #22603a;
+  font-size: 0.74rem;
+}
+
+/* Checklist of questions (same style as NextStep's check items) */
+.check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-list li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: var(--space-3);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.check-list li:last-child {
+  border-bottom: 0;
+}
+
+.checkmark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: #dff1e4;
+  color: var(--green);
+  font-weight: 900;
+}
+
+.check-list strong {
+  display: block;
+  color: var(--primary);
+}
+
+.check-list span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.cta-band {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+  padding: 26px 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.cta-band h2 {
+  color: var(--white);
+}
+
+.cta-band p {
+  margin: 0;
+  color: #dceaf3;
+}
+
+.cta-band .btn {
+  justify-self: start;
+  background: var(--yellow);
+  color: var(--primary);
+}
+
+
+/* ---------- 8. University cards and the list page ---------- */
+.toolbar {
+  display: grid;
+  gap: var(--space-3);
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+}
+
+.result-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 18px 4px;
+}
+
+.result-count {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.uni-grid {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uni-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow);
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+
+.uni-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.uni-photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #dbeaf6;
+}
+
+.uni-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Public / private badge on the photo */
+.uni-photo .tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  box-shadow: 0 6px 14px rgba(35, 76, 99, 0.18);
+}
+
+.uni-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+}
+
+.uni-body h2,
+.uni-body h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.uni-city {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.uni-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.uni-body .text-link {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+/* The title link stretches over the whole card, so the card is clickable */
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+.empty-state {
+  margin-top: 18px;
+  padding: 26px;
+  border: 1px dashed rgba(35, 76, 99, 0.25);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.5);
+  text-align: center;
+}
+
+
+/* ---------- 9. University detail page ---------- */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+  font-size: 0.84rem;
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: var(--space-2);
+  color: var(--muted);
+}
+
+.detail-hero {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+}
+
+.detail-photo {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #dbeaf6;
+}
+
+.detail-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-credit {
+  padding: var(--space-2) 20px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.detail-text {
+  padding: 22px 20px 24px;
+}
+
+.local-name {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-style: italic;
+}
+
+.detail-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+/* Quick facts list */
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px var(--space-4);
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.study-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.study-list li {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(144, 202, 249, 0.18);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.source-note {
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* Clearly marked placeholder for details that are not confirmed */
+.placeholder {
+  margin: 0;
+  padding: 14px;
+  border: 1px dashed rgba(35, 76, 99, 0.28);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.placeholder strong {
+  display: block;
+  color: var(--primary);
+}
+
+.placeholder-list {
+  display: grid;
+  gap: 10px;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: 18px;
+}
+
+
+/* ---------- 10. About page ---------- */
+.about-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.mascot-card {
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(219, 238, 255, 0.9));
+  box-shadow: var(--shadow);
+}
+
+.mascot-card img {
+  width: 190px;
+  filter: drop-shadow(0 18px 18px rgba(35, 76, 99, 0.16));
+}
+
+.source-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.source-list li {
+  margin-bottom: var(--space-2);
+}
+
+
+/* ---------- 11. Forms (filters and contact) ---------- */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid rgba(35, 76, 99, 0.25);
+  border-radius: var(--radius-sm);
+  background: var(--glass-strong);
+  color: var(--ink);
+  font-size: 1rem; /* 16px stops iPhones from zooming in */
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(35, 76, 99, 0.45);
+  box-shadow: 0 0 0 4px rgba(35, 76, 99, 0.08);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #5f7080;
+}
+
+textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form-hint {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 18px;
+}
+
+.field-error {
+  min-height: 1.2em;
+  margin: 0;
+  color: var(--error);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.form-field.has-error input,
+.form-field.has-error select,
+.form-field.has-error textarea {
+  border: 2px solid var(--error);
+  background: #fdecea;
+}
+
+.form-message {
+  margin: 0;
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.form-message-error {
+  background: #fdecea;
+  color: var(--error);
+}
+
+.form-message-success {
+  background: #dff1e4;
+  color: #22603a;
+}
+
+.contact-grid {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+}
+
+
+/* ---------- 12. Back to top and scroll guide ---------- */
+.back-to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--glass-strong);
+  color: var(--primary);
+  font-weight: 800;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+/* Dashed path with a diamond that follows the scroll (animated by GSAP).
+   Hidden on phones and tablets, same as in NextStep. */
+.scroll-guide {
+  display: none;
+}
+
+
+/* ---------- 13. Tablet (600px and wider) ---------- */
+@media (min-width: 600px) {
+  .page-shell {
+    padding: var(--space-4) var(--space-4) 40px;
+  }
+
+  .sidebar {
+    padding: 18px;
+  }
+
+  .uni-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolbar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .toolbar .form-field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .hero {
+    padding: 32px;
+    border-radius: var(--radius-xl);
+  }
+
+  .hero-photos {
+    min-height: 340px;
+  }
+
+  .detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cta-band {
+    grid-template-columns: 1fr auto;
+    padding: 30px;
+  }
+
+  .cta-band .btn {
+    justify-self: end;
+  }
+}
+
+
+/* ---------- 14. Desktop (960px and wider): sidebar on the left ---------- */
+@media (min-width: 960px) {
+  .page-shell {
+    padding: 18px 12px 52px 0;
+  }
+
+  .app-layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 20px;
+    padding: 22px 16px 18px;
+    border-radius: 0 28px 28px 0;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    margin-top: 0;
+  }
+
+  .brand {
+    font-size: 1.9rem;
+  }
+
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .side-bottom {
+    display: block;
+  }
+
+  .main-panel {
+    padding-right: 52px; /* room for the scroll guide */
+  }
+
+  .hero {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .toolbar {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    align-items: end;
+  }
+
+  .toolbar .form-field:first-child {
+    grid-column: auto;
+  }
+
+  .uni-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .detail-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  .detail-media {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .detail-media .detail-photo {
+    flex: 1;
+    min-height: 340px;
+    aspect-ratio: auto;
+  }
+
+  .photo-credit {
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .detail-text {
+    align-self: center;
+    padding: 32px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1.6fr 1fr;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1.5fr 1fr;
+  }
+
+  .scroll-guide {
+    display: block;
+    position: fixed;
+    top: 50%;
+    right: 12px;
+    z-index: 20;
+    width: 44px;
+    height: min(72vh, 560px);
+    overflow: visible;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .scroll-guide-path {
+    fill: none;
+    stroke: rgba(35, 76, 99, 0.28);
+    stroke-width: 2;
+    stroke-dasharray: 4 7;
+    stroke-linecap: round;
+  }
+
+  .scroll-guide-home {
+    fill: var(--green);
+    stroke: var(--primary);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .scroll-guide-college {
+    fill: var(--yellow);
+    stroke: var(--primary);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .scroll-guide-diamond {
+    fill: var(--yellow);
+    stroke: var(--primary);
+    stroke-width: 2;
+  }
+}
+
+
+/* ---------- 15. Hover and press movement ---------- */
+/* Things only lift or slide on hover for mouse users (phones fire fake
+   hovers on tap) and only when the user has not turned off animations
+   in their system settings. Colour changes above still work for everyone. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .nav-list a:hover {
+    transform: translateX(2px);
+  }
+
+  .btn:hover,
+  .city-list a:hover {
+    transform: translateY(-2px);
+  }
+
+  .uni-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Press feedback: buttons shrink a little while pressed */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active,
+  .nav-toggle:active,
+  .back-to-top:active {
+    transform: scale(0.97);
+  }
+}
